@@ -104,6 +104,53 @@ function renderTravelGuide(day) {
     ${day.date === '23' ? ' · <a href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener">National Rail 운행 확인 ↗</a>' : ''}`;
 }
 
+
+const stationPhotos = {
+  vauxhall: ['vauxhall', 'Vauxhall 버스 정류장 쪽 지하철 입구 (2009)', 'Sunil060902', 'Vauxhall_tube_stn_bus_station_entrance.JPG', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'],
+  southken: ['south-kensington', 'South Kensington역 외부의 Underground 표지 (2024)', 'Colin McLaughlin', 'South_Kensington_tube_station_entrance.jpg', 'CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
+  clapham: ['clapham-junction', 'Clapham Junction 승강장 전경 (2016)', 'Romazur', 'Clapham_Junction_Platforms.jpeg', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/']
+};
+
+const transitTips = {
+  '17/heathrow/paddington': ['수하물 찾고 Arrivals로 나오면 보라색 Elizabeth line 표지를 찾아요. 전광판에서 Paddington 정차를 확인하세요.'],
+  '17/paddington/home': ['지하철 운행 시 Bakerloo line southbound → Oxford Circus에서 Victoria line southbound (Brixton 방향) → Vauxhall. 36번 버스를 타면 New Cross 방향 차량인지 확인하고 Vauxhall Bus Station에서 내려요.', 'vauxhall'],
+  '18/home/bigben': ['Victoria line northbound (Walthamstow Central 방향) → Green Park에서 Jubilee line eastbound → Westminster. 역에서 Houses of Parliament / Westminster Bridge 표지를 찾아요.', 'vauxhall'],
+  '18/palace/tower': ['St James’s Park에서 District line eastbound. 전광판에 Tower Hill이 정차역으로 표시되는지 확인하고, 도착 후 Tower of London 표지를 따라가요.'],
+  '18/bridge/theatre': ['타워브리지 북쪽에서 Tower Hill역으로 가서 District line westbound → Embankment. 도착하면 Strand / Charing Cross 쪽으로 나와 극장까지 걸어요.'],
+  '18/theatre/home': ['Green Park에서 Victoria line southbound (Brixton 방향). Vauxhall에서 Bus Station 또는 National Rail 표지를 따라 지상으로 나와요.', 'vauxhall'],
+  '19/home/southken': ['Vauxhall에서 Victoria line northbound → Victoria에서 District line westbound → South Kensington. 박물관 지하통로 대신 거리로 나와 Old Brompton Road의 Ben’s Cookies 앞에서 만나요.', 'southken'],
+  '19/oxfordscience/home': ['런던 해산 후 지하철이 운행하면 South Kensington → District line eastbound → Victoria에서 Victoria line southbound → Vauxhall.', 'southken'],
+  '20/home/notting': ['Victoria line northbound → Oxford Circus에서 Central line westbound → Notting Hill Gate. 도착 후 Portobello Road 방향 표지를 따라가요.', 'vauxhall'],
+  '20/notting/covent': ['Notting Hill Gate에서 Central line eastbound → Tottenham Court Road. Charing Cross Road 방면으로 나와 코벤트가든까지 걸어요.'],
+  '20/waterstones/southbank': ['지하철을 선택하면 Piccadilly Circus에서 Bakerloo line southbound → Waterloo. 역 안에서 South Bank 표지를 따라 나와요.'],
+  '20/river/home': ['London Bridge에서 Jubilee line westbound → Waterloo에서 Underground를 나와 National Rail / Mainline 표지를 따라가요. 전광판에서 Vauxhall 정차를 확인해요.', 'vauxhall'],
+  '21/home/museum': ['Vauxhall에서 Victoria line northbound → Oxford Circus에서 Central line eastbound → Tottenham Court Road. Great Russell Street 방향으로 걸어요.', 'vauxhall'],
+  '21/museum/horizon22': ['Holborn에서 Central line eastbound → Bank. Bank에서는 Threadneedle Street / Royal Exchange 방면 표지를 보고 22 Bishopsgate로 걸어요.'],
+  '21/garden120/leicester': ['Monument에서 District 또는 Circle line westbound → Embankment. Strand / Charing Cross 방면으로 나와 레스터 스퀘어까지 걸어요.'],
+  '21/mm/winter': ['Leicester Square에서 Piccadilly line westbound. 예약 티켓의 게이트를 보고 Hyde Park Corner(Blue Gate) 또는 Knightsbridge(Green Gate)에서 내려요.'],
+  '21/winter/home': ['행사장 출구에 따라 Green Park 또는 Victoria로 걸어요. Victoria line southbound (Brixton 방향)에서 Vauxhall에 내려요.', 'vauxhall'],
+  '22/home/va': ['Vauxhall에서 Victoria line northbound → Victoria에서 District 또는 Circle line westbound → South Kensington. 박물관은 지하통로의 Museums / Victoria and Albert Museum 표지를 따라가요.', 'southken'],
+  '22/nhm/gallery': ['South Kensington에서 Piccadilly line eastbound → Leicester Square. Charing Cross Road 방면으로 나와 트래펄가 광장까지 걸어요.', 'southken'],
+  '22/chipotle/home': ['Oxford Circus까지 걸어가 Victoria line southbound (Brixton 방향)를 타요. Vauxhall에서 Bus Station 또는 National Rail 표지를 따라 지상으로 나와요.', 'vauxhall'],
+  '23/home/clapham': ['Vauxhall에서 Underground 대신 National Rail 출입구를 찾아요. South Western Railway 전광판에서 Clapham Junction 정차를 확인하세요.', 'clapham'],
+  '23/clapham/gatwick': ['개찰구 안에서 출발 전광판을 보고 Gatwick Airport에 정차하는 Southern 열차의 플랫폼으로 이동해요. 플랫폼 번호는 당일 전광판이 기준이에요. 개트윅역 도착 후 항공권에 적힌 터미널 표지를 따라가요.', 'clapham']
+};
+
+function renderTransitTip(day, from, to) {
+  const tip = transitTips[day.date + '/' + from + '/' + to];
+  if (!tip) return '';
+  const [directions, photoKey] = tip;
+  let figure = '';
+  if (photoKey) {
+    const [file, caption, author, source, license, licenseUrl] = stationPhotos[photoKey];
+    figure = '<figure><a href="transit/' + file + '.webp" target="_blank" rel="noopener">' +
+      '<img src="transit/' + file + '.webp" loading="lazy" alt="' + caption + '"></a>' +
+      '<figcaption>' + caption + ' · <a href="https://commons.wikimedia.org/wiki/File:' + source +
+      '">' + author + '</a> · <a href="' + licenseUrl + '">' + license + '</a> · 크기 조정</figcaption></figure>';
+  }
+  return '<details class="transit-tip"><summary>교통·환승 안내</summary><p>' + directions + '</p>' + figure + '</details>';
+}
+
 function renderTravelLeg(day, index) {
   if (index === 0) return '';
   const previous = day.stops[index - 1];
@@ -113,7 +160,7 @@ function renderTravelLeg(day, index) {
   const [, , mode, label, detail, alternative, fare] = leg;
   const place = stop => encodeURIComponent(mapPlaces[stop.key] || stop.name + ', London, UK');
   const link = mode ? `<a href="https://www.google.com/maps/dir/?api=1&origin=${place(previous)}&destination=${place(current)}&travelmode=${mode}" target="_blank" rel="noopener" aria-label="${previous.name}에서 ${current.name}까지 길찾기">길찾기 ↗</a>` : '';
-  return `<div class="travel-leg"><span class="travel-leg-arrow" aria-hidden="true">↓</span><div><strong>${label}</strong>${fare ? `<small><strong>요금</strong> · ${fare}</small>` : ''}${detail ? `<small>${detail}</small>` : ''}${alternative ? `<small>대안 · ${alternative}</small>` : ''}</div>${link}</div>`;
+  return `<div class="travel-leg"><span class="travel-leg-arrow" aria-hidden="true">↓</span><div><strong>${label}</strong>${fare ? `<small><strong>요금</strong> · ${fare}</small>` : ''}${detail ? `<small>${detail}</small>` : ''}${alternative ? `<small>대안 · ${alternative}</small>` : ''}${renderTransitTip(day, previous.key, current.key)}</div>${link}</div>`;
 }
 const $=id=>document.getElementById(id);
 const stopNumber=(stops,n)=>{const main=stops.slice(0,n+1).filter(x=>!x.sub).length;return stops[n].sub?`${main}-${stops.slice(0,n+1).reverse().findIndex(x=>!x.sub)}`:String(main)};

@@ -65,3 +65,15 @@ html{overflow-x:hidden}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe 
 .travel-leg-arrow { text-align: center; font-weight: 700; }
 .travel-leg small { display: block; margin-top: .18rem; color: #4f6154; font-size: .77rem; }
 .travel-leg a { color: inherit; white-space: nowrap; text-underline-offset: .18em; }
+
+.transit-tip { margin-top: .45rem; line-height: 1.55; }
+.transit-tip summary { cursor: pointer; color: var(--green); font-weight: 700; padding-block: .25rem; }
+.transit-tip p, .transit-tip figure { margin: .35rem 0; }
+.transit-tip img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: .35rem; }
+.transit-tip figcaption { font-size: .72rem; }
+.transit-tip figcaption a { white-space: normal; }
+.offline-controls { width: 100%; flex-basis: 100%; }
+.offline-controls button { border: 1px solid currentColor; border-radius: .35rem; background: none; padding: .4rem .7rem; }
+#offline-status { margin-inline-start: .35rem; }
+
+footer { flex-wrap: wrap; }
