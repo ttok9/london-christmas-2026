@@ -11,7 +11,7 @@ const assets = [
   'style.css?v=' + script.searchParams.get('style.css'),
   'offline.js?v=1',
   'vendor/leaflet.js', 'vendor/leaflet.css',
-  'transit/vauxhall.webp', 'transit/south-kensington.webp', 'transit/clapham-junction.webp'
+  'transit/snv.webp', 'transit/vauxhall.webp', 'transit/south-kensington.webp', 'transit/clapham-junction.webp'
 ].map(path => new URL(path, scope).href);
 const assetsByURL = new Set(assets);
 
