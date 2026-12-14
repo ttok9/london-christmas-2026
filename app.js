@@ -5,7 +5,7 @@ const directPhotos={horizon22:'https://thumb.wikimedia.org/wikipedia/commons/thu
 async function loadStopPhotos(){const photos=[...document.querySelectorAll('.stop-thumb[data-photo-key]')];await Promise.all([...new Set(photos.map(el=>el.dataset.photoKey))].map(async key=>{let url=directPhotos[key]||photoCache.get(key);if(url===undefined&&photoPages[key]){try{const endpoint='https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',prop:'pageimages',pithumbsize:'320',titles:photoPages[key],redirects:'1',origin:'*'});const res=await fetch(endpoint);if(!res.ok)throw Error('photo fetch failed');const json=await res.json();url=Object.values(json.query?.pages||{})[0]?.thumbnail?.source||null}catch{url=null}photoCache.set(key,url)}if(!url)return;document.querySelectorAll('.stop-thumb[data-photo-key]').forEach(el=>{if(el.dataset.photoKey!==key)return;el.onerror=()=>{el.hidden=true};el.src=url;el.hidden=false})}));}
 const s=(key,name,time,desc,optional=false)=>({key,name,time,desc,optional});
 const days=[
-{date:'17',dow:'THU',short:'런던에 도착',title:'런던 도착 · 숙소 이동',summary:'인천 → 베이징 다싱 → 런던. 첫날은 편안하게 숙소까지.',note:'09:25 인천 출발 · 10:40 다싱 도착 · 14:35 런던행 출발. 항공편은 제공된 일정 기준입니다. Elizabeth line·36번 버스 운행 및 터미널 확인. 체크인 지연 시 호스트에게 연락하세요.',stops:[s('heathrow','히스로공항','17:55–19:45','입국심사·수하물 수령. 도착 터미널 확인'),s('paddington','Paddington','19:00–20:00','Bakerloo·Victoria line 환승 또는 36번 버스 · TfL 운행 확인'),s('home','Vauxhall · 숙소','21:00–22:00','Nando’s Vauxhall Arches 근처 호스트 미팅 · 휴식')]},
+{date:'17',dow:'THU',short:'런던에 도착',title:'런던 도착 · 숙소 이동',summary:'09:25 인천 T1 출발 → 베이징 다싱 환승 → 17:55 런던 히스로 T4 도착 예정. 각 공항 현지 시각.',note:'히스로 T4 도착 예정 · 영국 현지 시각 기준. Elizabeth line·36번 버스 운행 및 터미널 확인. 체크인 지연 시 호스트에게 연락하세요.',stops:[s('heathrow','히스로공항','17:55–19:45','입국심사·수하물 수령. 도착 터미널 확인'),s('paddington','Paddington','19:00–20:00','Bakerloo·Victoria line 환승 또는 36번 버스 · TfL 운행 확인'),s('home','Vauxhall · 숙소','21:00–22:00','Nando’s Vauxhall Arches 근처 호스트 미팅 · 휴식')]},
 {date:'18',dow:'FRI',short:'왕관 보석 & 랜드마크',title:'런던 주요 명소 · 해리포터 연극',summary:'빅벤·버킹엄궁·런던탑 왕관 보석·타워브리지, 저녁 7시 해리포터 연극 관람.',note:'김슬민 님과 동행 예정(변동 가능). 런던탑 관람 2시간 45분 확보 · 12:30 입장 목표. HRP 공식 달력 기준 12/18 09:00–16:30, 마지막 입장 15:00, 마지막 Yeoman Warder 투어 14:30. 타워브리지 이후 극장 이동 및 간단한 저녁 시간 확보. 왕관 보석 전시실 사진 촬영 금지. 18:30까지 Palace Theatre에 도착하세요. 공연 예매 확정 · Balcony C열 28번 · 난간 시야 제한 및 좁은 다리 공간 안내.',stops:[s('home','Vauxhall 출발','09:00–10:00','웨스트민스터로 이동'),s('bigben','빅벤 · 웨스트민스터','10:00–10:30','국회의사당과 빅벤 외관 사진'),s('park','세인트제임스 파크','10:30–11:00','공원을 지나 버킹엄궁 방향 산책'),s('palace','버킹엄궁','11:00–11:25','외관 구경 후 런던탑으로 이동'),s('tower','런던탑 · Crown Jewels 💎','12:30–15:15','12:30 입장 목표 · 성인 £38(기부금 제외) · 왕관 보석 포함 · 12/18 09:00–16:30, 마지막 입장 15:00 · 회차 잔여석 확인 필요'),s('borough','버러마켓','15:45–15:55','12/18 금요일 10:00–17:00 · 무료 · 식품 매대는 재고나 준비 상황에 따라 조기 마감 가능'),{...s('risotto','Turnips · Wild Mushroom Risotto','15:55–16:25','Three Crown Square · 43 Borough Market · 금요일 10:00–17:00, 월요일 휴무 · 가격과 맛보기 제공 여부 현장 확인 · 지도 핀은 매대 구역 근사 위치'),sub:true},s('bridge','타워브리지','16:25–17:00','다리 외관 · 템스강 풍경 촬영'),s('theatre','Palace Theatre · 해리포터 연극 🎭','18:30–21:55','19:00 공연 확정 · 18:30까지 도착 · Balcony C열 28번 · £30 · 난간 시야 제한 · 공식 예매: https://nimaxtheatres.com/shows/harry-potter-cursed-child/'),s('home','Vauxhall 숙소 복귀','22:00 이후','극장에서 Vauxhall로 이동 · 운행편 확인')]},
 {
   date:'19', dow:'SAT', short:'SnV 옥코스 · 예약 확정',
@@ -178,8 +178,36 @@ function renderTransitTip(day, from, to) {
   return '<details class="transit-tip"><summary>교통·환승 안내</summary><p>' + directions + '</p>' + figure + '</details>';
 }
 
+const daxingTransfer = `
+  <article class="travel-leg" aria-label="베이징 다싱공항 국제선 환승">
+    <span class="travel-leg-arrow" aria-hidden="true">✈</span>
+    <div>
+      <strong>10:40–14:35 · 베이징 다싱 PKX</strong>
+      <small>중국 현지 시각 · 환승 3시간 55분</small>
+      <small>CZ316 도착 → 2층 국제선 환승 → 3층 출발장 → 4층 남방항공 라운지</small>
+      <small><strong>13:15 탑승구로 출발 권장</strong> · CZ673 런던행 14:35 출발</small>
+      <details class="transit-tip">
+        <summary>수하물 확인 · 환승 · 라운지 찾아가기</summary>
+        <p><strong>인천 T1 · 09:25 출발 (한국 시각)</strong><br>
+          중국남방항공 체크인 때 짐표 끝에 LHR이 찍혔는지, CZ673 탑승권도 받았는지 확인. 더라운지 앱에서 당일 이용권 발급(24시간 유효).</p>
+        <p><strong>① 2층 · International Transfer / 国际转国际</strong><br>
+          내리면 국제선 환승 표지판을 따라가세요. LHR 연결 수하물은 항공사가 옮겨 줘요. 짐표가 PKX까지만 찍혔거나 탑승권이 없으면 환승 직원에게 먼저 문의하세요.</p>
+        <p><strong>② 3층 · International Departures / 国际出发</strong><br>
+          2층 환승카운터에서 여권과 런던행 탑승권을 제시하고 현장 안내에 따라 서류 확인과 보안검색을 거쳐 전용 에스컬레이터로 올라가세요. 전광판에서 CZ673의 탑승구와 탑승 시각을 확인하세요.</p>
+        <p><strong>③ 4층 · China Southern Airlines International Lounge</strong><br>
+          국제선 출발장 안에서 4층 라운지 표지를 찾으세요. 위치는 4층 국제선 출국 검사장 출구를 기준으로 오른쪽 약 50m예요. 여권·CZ673 탑승권·더라운지 앱 QR을 준비하세요.</p>
+        <p lang="zh">请问，南航国际贵宾休息室怎么走？</p>
+        <p>중국남방항공 국제선 라운지는 어디로 가나요?</p>
+        <p><strong>④ 11:45–13:15 휴식 예상</strong><br>
+          식사·샤워 가능. 13:15에 CZ673 탑승구를 다시 확인하고 출발장 안에서 바로 이동하세요. 탑승권과 전광판 안내가 우선이에요. 게이트가 멀면 더 일찍 출발하고, 환승이 늦어지면 라운지를 건너뛰세요.</p>
+        <p><a href="https://csair.com/tw/zh/tourguide/airport_service/transfers/beijing/transferProcess_dx/resource/bd48301e91d4cfb3d7f1a2001dd951e3.png" target="_blank" rel="noopener">남방항공 환승 그림 ↗</a> ·
+          <a href="https://www.dragonpass.com/explore/lounge/A33391/N03563" target="_blank" rel="noopener">라운지 위치·시설 ↗</a></p>
+      </details>
+    </div>
+  </article>`;
+
 function renderTravelLeg(day, index) {
-  if (index === 0) return '';
+  if (index === 0) return day.date === '17' ? daxingTransfer : '';
   const previous = day.stops[index - 1];
   const current = day.stops[index];
   const leg = travelLegs[day.date]?.find(([from, to]) => from === previous.key && to === current.key);
@@ -271,6 +299,6 @@ photoViewer.addEventListener('close',()=>{photoRequestId++});
 $('timeline').addEventListener('click',e=>{const b=e.target.closest('[data-focus]');if(b)focusStop(+b.dataset.focus)});
 function tick(t){if(!playing)return;if(last)update(Math.min(days[dayIndex].stops.length-1,position+(t-last)/3000*Number($('speed').value)));last=t;if(position>=days[dayIndex].stops.length-1){stop();$('progressText').textContent='오늘의 여행 끝 · 다시 재생할 수 있어요';return}raf=requestAnimationFrame(tick)}
 $('play').onclick=()=>{if(playing){stop();return}if(position>=days[dayIndex].stops.length-1)update(0);playing=true;last=0;map?.closePopup();fit();$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','재생 일시정지');raf=requestAnimationFrame(tick)};$('seek').oninput=()=>{stop();update(Number($('seek').value)/100*(days[dayIndex].stops.length-1))};$('fit').onclick=fit;document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-const checks=['12/18 런던탑 입장권 · 왕관 보석 포함','12/18 해리포터 연극 · 19:00 예매 완료 · Balcony C28','12/19 SnV 옥코스 예약 확정 · 해머스미스 07:30 · 스톤헨지 09:30 보유 메모 완료','12/21 대영박물관 한국어 도슨트 · 예약 완료','12/21 윈터 원더랜드 · 입장 시간 확인','영국 ETA 승인 여부 확인','12/17·19 교통 파업 및 실제 운행 확인','ISIC · 12월 신청 자격 및 승인 확인','12/22 자연사박물관 · 11:15 무료 예매 완료 · 성인 1명','12/22 내셔널 갤러리 · 14:00 예약 회신 확인','12/21 Horizon 22 · 15:30 무료권 확인 · 대안 The Garden at 120','12/19 옥스퍼드 과학사 박물관 · 자유시간 선택 · 무료·예약 불필요','12/19 £3 · 3.5mm 이어폰 · 우비 · 스톤헨지 QR 준비','12/19 더트리퍼 기존 투어 전액 환불 입금 확인'];const confirmedChecks=[2,8,11];let saved=[];try{const v=JSON.parse(localStorage.getItem('london2026checks')||'[]');if(Array.isArray(v))saved=v}catch{}$('checks').innerHTML=checks.map((txt,i)=>`<label><input type="checkbox" data-check="${i}" ${saved.includes(i)||confirmedChecks.includes(i)?'checked':''} ${confirmedChecks.includes(i)?'disabled':''}>${txt}</label>`).join('');function count(){$('count').textContent=document.querySelectorAll('#checks input:checked').length+'/'+checks.length}count();$('checks').onchange=()=>{saved=[...document.querySelectorAll('#checks input:checked')].map(x=>+x.dataset.check);try{localStorage.setItem('london2026checks',JSON.stringify(saved))}catch{}count()};$('checkToggle').onclick=()=>$('checklist').showModal();document.querySelector('.close').onclick=()=>$('checklist').close();$('checklist').addEventListener('click',e=>{if(e.target===$('checklist')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});selectDay(1);
+const checks=['12/18 런던탑 입장권 · 왕관 보석 포함','12/18 해리포터 연극 · 19:00 예매 완료 · Balcony C28','12/19 SnV 옥코스 예약 확정 · 해머스미스 07:30 · 스톤헨지 09:30 보유 메모 완료','12/21 대영박물관 한국어 도슨트 · 예약 완료','12/21 윈터 원더랜드 · 입장 시간 확인','영국 ETA 승인 여부 확인','12/17·19 교통 파업 및 실제 운행 확인','ISIC · 12월 신청 자격 및 승인 확인','12/22 자연사박물관 · 11:15 무료 예매 완료 · 성인 1명','12/22 내셔널 갤러리 · 14:00 예약 회신 확인','12/21 Horizon 22 · 15:30 무료권 확인 · 대안 The Garden at 120','12/19 옥스퍼드 과학사 박물관 · 자유시간 선택 · 무료·예약 불필요','12/19 £3 · 3.5mm 이어폰 · 우비 · 스톤헨지 QR 준비','12/19 더트리퍼 기존 투어 전액 환불 입금 확인','12/17 인천 · LHR 짐표와 CZ673 탑승권 확인 · 다싱 더라운지 QR 당일 발급'];const confirmedChecks=[2,8,11];let saved=[];try{const v=JSON.parse(localStorage.getItem('london2026checks')||'[]');if(Array.isArray(v))saved=v}catch{}$('checks').innerHTML=checks.map((txt,i)=>`<label><input type="checkbox" data-check="${i}" ${saved.includes(i)||confirmedChecks.includes(i)?'checked':''} ${confirmedChecks.includes(i)?'disabled':''}>${txt}</label>`).join('');function count(){$('count').textContent=document.querySelectorAll('#checks input:checked').length+'/'+checks.length}count();$('checks').onchange=()=>{saved=[...document.querySelectorAll('#checks input:checked')].map(x=>+x.dataset.check);try{localStorage.setItem('london2026checks',JSON.stringify(saved))}catch{}count()};$('checkToggle').onclick=()=>$('checklist').showModal();document.querySelector('.close').onclick=()=>$('checklist').close();$('checklist').addEventListener('click',e=>{if(e.target===$('checklist')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});selectDay(1);
 
 if(map){const resizeMap=()=>{map.invalidateSize({pan:false});if(!playing)fit()};new ResizeObserver(()=>requestAnimationFrame(resizeMap)).observe(document.querySelector(".maparea"));window.addEventListener("pageshow",resizeMap);}
