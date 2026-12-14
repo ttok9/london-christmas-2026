@@ -178,6 +178,21 @@ function renderTransitTip(day, from, to) {
   return '<details class="transit-tip"><summary>교통·환승 안내</summary><p>' + directions + '</p>' + figure + '</details>';
 }
 
+const transferPhotos = {
+  sign: 'https://avatars.mds.yandex.net/get-vertis-journal/4080458/screenshot.663.jpg_1728915318288/orig',
+  desk: 'https://image.m.dragonpass.com/uploadFile/undefined/20230202/facc1431-aac3-47c4-9f39-de6dde1078b4.png?x-oss-process=image%2Fresize%2Cm_lfit%2Cw_3840%2Cimage%2Fquality%2Cq_75',
+  lounge: 'https://oss-images.dragonpass.com.cn/uploadFile/share/20240204/5af27309-1c91-4de5-b61c-78035f4114e2.jpeg'
+};
+
+function transferFigure(key, caption, credit, source) {
+  return `<figure class="transfer-photo">
+    <button type="button" aria-label="${caption} 확대">
+      <img src="${transferPhotos[key]}" loading="lazy" referrerpolicy="no-referrer" alt="${caption}">
+    </button>
+    <figcaption>${caption} · <a href="${source}" target="_blank" rel="noopener">${credit} ↗</a></figcaption>
+  </figure>`;
+}
+
 const daxingTransfer = `
   <article class="travel-leg" aria-label="베이징 다싱공항 국제선 환승">
     <span class="travel-leg-arrow" aria-hidden="true">✈</span>
@@ -187,21 +202,33 @@ const daxingTransfer = `
       <small>CZ316 도착 → 2층 국제선 환승 → 3층 출발장 → 4층 남방항공 라운지</small>
       <small><strong>13:15 탑승구로 출발 권장</strong> · CZ673 런던행 14:35 출발</small>
       <details class="transit-tip">
-        <summary>수하물 확인 · 환승 · 라운지 찾아가기</summary>
+        <summary>환승 표지판 · 라운지 사진 · 길 찾기</summary>
         <p><strong>인천 T1 · 09:25 출발 (한국 시각)</strong><br>
           중국남방항공 체크인 때 짐표 끝에 LHR이 찍혔는지, CZ673 탑승권도 받았는지 확인. 더라운지 앱에서 당일 이용권 발급(24시간 유효).</p>
         <p><strong>① 2층 · International Transfer / 国际转国际</strong><br>
           내리면 국제선 환승 표지판을 따라가세요. LHR 연결 수하물은 항공사가 옮겨 줘요. 짐표가 PKX까지만 찍혔거나 탑승권이 없으면 환승 직원에게 먼저 문의하세요.</p>
+        ${transferFigure('sign', 'Int’l, HK/Macao/Taiwan Transfer 표지 · 현장 화살표를 따라가세요', 'Yandex Travel', 'https://travel.yandex.ru/journal/chem-zanyatsya-vo-vremya-peresadki-v-pekine/')}
         <p><strong>② 3층 · International Departures / 国际出发</strong><br>
           2층 환승카운터에서 여권과 런던행 탑승권을 제시하고 현장 안내에 따라 서류 확인과 보안검색을 거쳐 전용 에스컬레이터로 올라가세요. 전광판에서 CZ673의 탑승구와 탑승 시각을 확인하세요.</p>
         <p><strong>③ 4층 · China Southern Airlines International Lounge</strong><br>
-          국제선 출발장 안에서 4층 라운지 표지를 찾으세요. 위치는 4층 국제선 출국 검사장 출구를 기준으로 오른쪽 약 50m예요. 여권·CZ673 탑승권·더라운지 앱 QR을 준비하세요.</p>
+          3층 국제선 출발장에서 서쪽 南航国际明珠休息室 / China Southern VIP Lounge 표지를 따라 4층으로 이동하세요. 위치는 4층 국제선 출국 검사장 출구를 기준으로 오른쪽 약 50m예요. 여권·CZ673 탑승권·더라운지 앱 QR을 준비하세요.</p>
+        ${transferFigure('desk', '접수대 · 中国南方航空 / CHINA SOUTHERN 로고 확인', 'DragonPass', 'https://www.dragonpass.com/explore/lounge/A33391/N03563')}
+        ${transferFigure('lounge', '라운지 내부 · VIP LOUNGE 안내 화면', 'DragonPass', 'https://tw.dragonpass.com.cn/airport/PKX/l437400/')}
         <p lang="zh">请问，南航国际贵宾休息室怎么走？</p>
         <p>중국남방항공 국제선 라운지는 어디로 가나요?</p>
         <p><strong>④ 11:45–13:15 휴식 예상</strong><br>
           식사·샤워 가능. 13:15에 CZ673 탑승구를 다시 확인하고 출발장 안에서 바로 이동하세요. 탑승권과 전광판 안내가 우선이에요. 게이트가 멀면 더 일찍 출발하고, 환승이 늦어지면 라운지를 건너뛰세요.</p>
         <p><a href="https://csair.com/tw/zh/tourguide/airport_service/transfers/beijing/transferProcess_dx/resource/bd48301e91d4cfb3d7f1a2001dd951e3.png" target="_blank" rel="noopener">남방항공 환승 그림 ↗</a> ·
           <a href="https://www.dragonpass.com/explore/lounge/A33391/N03563" target="_blank" rel="noopener">라운지 위치·시설 ↗</a></p>
+      </details>
+      <details class="transit-tip">
+        <summary>더라운지 QR이 안 열릴 때 · 무료 Wi-Fi</summary>
+        <p><strong>인천에서 미리</strong> · 당일 앱 로그인과 QR 표시를 확인하세요. 화면 캡처만으로 입장할 수 있는지는 미확인입니다. 여권과 CZ673 탑승권도 함께 제시하세요.</p>
+        <p><strong>BDIA-FREE-WIFI</strong> · 공항 안내판의 이름과 대조하고 연결하세요. 인증 화면에서 여권 정보면 촬영 또는 휴대폰 인증을 선택하세요. 연결이 안 되면 공항 Wi-Fi 인증 기기를 찾아보세요.</p>
+        <p lang="zh">请问，机场免费Wi-Fi认证机在哪里？</p>
+        <p>공항 무료 와이파이 인증 기기는 어디에 있나요?</p>
+        <p><strong>KT 초이스90 이용 시</strong> · 중국 현지망에서 기본 데이터 로밍 최대 400Kbps. 마이KT에서 요금제와 로밍 차단 여부를 확인한 뒤, 필요하면 아이폰 설정 → 셀룰러 → 셀룰러 데이터에서 KT 선택 → KT 회선의 데이터 로밍 켜기. 이용 후 끄고 영국 도착 시 데이터 회선을 영국 eSIM으로 바꾸세요.</p>
+        <a href="https://english.beijing.gov.cn/latest/news/202512/t20251205_4322494.html" target="_blank" rel="noopener">공항 Wi-Fi 인증 안내 ↗</a>
       </details>
     </div>
   </article>`;
@@ -278,6 +305,16 @@ function update(p){position=p;const sts=days[dayIndex].stops;const idx=Math.min(
 function focusStop(n){stop();update(n);if(map){const st=days[dayIndex].stops[n];map.panTo(P[st.key]);L.popup().setLatLng(P[st.key]).setContent(`<strong>${st.name}</strong><br>${st.time}<br><a href="${searchURL(st)}" target="_blank" rel="noopener">구글맵 열기 ↗</a>`).openOn(map)}}
 const photoViewer=$('photoViewer');const photoViewerImage=$('photoViewerImage');let photoRequestId=0;
 $('timeline').addEventListener('click',async e=>{
+ const photoButton = e.target.closest('.transfer-photo button');
+ if (photoButton) {
+   const photo = photoButton.querySelector('img');
+   if (!photo.naturalWidth) return;
+   photoRequestId++;
+   photoViewerImage.src = photo.src;
+   photoViewerImage.alt = photo.alt;
+   photoViewer.showModal();
+   return;
+ }
  const thumb=e.target.closest('.stop-thumb');
  if(!thumb||thumb.hidden||!thumb.src)return;
  e.preventDefault();e.stopImmediatePropagation();

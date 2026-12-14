@@ -9,7 +9,7 @@ const assets = [
   'app.js?v=' + script.searchParams.get('app.js'),
   'guides.js?v=' + script.searchParams.get('guides.js'),
   'style.css?v=' + script.searchParams.get('style.css'),
-  'offline.js?v=1',
+  'offline.js?v=2',
   'vendor/leaflet.js', 'vendor/leaflet.css',
   'transit/snv.webp', 'transit/vauxhall.webp', 'transit/south-kensington.webp', 'transit/clapham-junction.webp'
 ].map(path => new URL(path, scope).href);
@@ -35,7 +35,12 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const {request} = event;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || !url.href.startsWith(scope.href)) return;
+  if (request.method !== 'GET') return;
+  if (request.destination === 'image' && ['avatars.mds.yandex.net', 'image.m.dragonpass.com', 'oss-images.dragonpass.com.cn'].includes(url.hostname)) {
+    event.respondWith(caches.match(request, {cacheName: 'london-pkx-photos-v1'}).then(saved => saved || fetch(request)));
+    return;
+  }
+  if (!url.href.startsWith(scope.href)) return;
   if (request.mode === 'navigate' && (url.pathname === scope.pathname || url.pathname === new URL(shell).pathname)) {
     event.respondWith(fetch(request).catch(async () => (await caches.open(cacheName)).match(shell)));
     return;

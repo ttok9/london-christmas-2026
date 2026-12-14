@@ -77,3 +77,13 @@ html{overflow-x:hidden}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe 
 #offline-status { margin-inline-start: .35rem; }
 
 footer { flex-wrap: wrap; }
+
+.transfer-photo button {
+  display: block;
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+  cursor: zoom-in;
+}
+.transfer-photo figcaption { margin-top: .25rem; }
