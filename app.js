@@ -31,11 +31,11 @@ const days=[
   ]
 },
 {date:'20',dow:'SUN',short:'골목 & 크리스마스 마켓',title:'노팅힐 · 시내 관광 · 크리스마스 마켓',summary:'노팅힐의 파스텔 골목과 포토벨로 특별 일요 마켓, 저녁 크리스마스 마켓.',note:'김슬민 님과 낮 일정, 김은재 님은 마켓부터 합류 예정(변동 가능). Daunt Books 노팅힐점은 일요일 11:00–18:00. 포토벨로 특별 일요 마켓은 10:00–16:00. 사우스뱅크 → 런던브리지 이동은 도보 또는 교통 이용.',stops:[s('home','Vauxhall 출발','09:00–09:50','아침 후 노팅힐 이동'),s('notting','노팅힐','09:50–10:00','파스텔 주택가를 지나 마켓으로 이동'),{...s('portobello','포토벨로 마켓 · 크리스마스 특별 일요 마켓','10:00–12:00','2026 Winter Sunday Markets: 12월 6·13·20일 10:00–16:00 · 무료 · 예약 불필요 · 빈티지, 선물, 간식 · 개별 매대 마감은 현장 확인'),sub:true},s('daunt','Daunt Books · 노팅힐','12:00–12:20','21 Kensington Park Road · 일요일 11:00–18:00'),s('notting','노팅힐 브런치','12:20–12:45','장소 선택 전 · Ladbroke Arms는 12/20 점심 1인 빈자리 없음(11/28 조회), 피쉬앤칩스 £27 + 12.5% 서비스료(공개 일요일 메뉴)'),s('covent','코벤트가든','13:15–14:15','크리스마스 장식 · 쇼핑'),s('neal','닐스야드','14:15–14:50','작은 골목 · 카페'),s('piccadilly','피카딜리 서커스','14:50–15:10','광장과 주변 거리 산책'),s('waterstones','Waterstones · Piccadilly','15:10–15:45','대형 서점 구경 · 주변 Tesco도 확인'),s('southbank','Southbank Winter Market','16:15–17:30','11/2 개장 · 12/20 매대 11:00–22:00, 바 23:00까지 · 무료, 마켓 예약 불필요 · 12/25·12/31·1/1 휴장, 1/3부터 종료'),s('river','Winter by the River','18:15–19:45','11/10–1/3 · 12/20 11:00–22:00 · 마켓 무료, 컬링 별도 · 12/25 휴장 · 12/24·1/3 17:00, 12/31 21:00 종료 · 매대별 마감 미공개'),s('home','저녁 · 숙소 복귀','20:00 이후','자유롭게 저녁 후 휴식')]},
-{date:'21',dow:'MON',short:'박물관 & 원더랜드',title:'대영박물관 · 조명 산책 · 윈터 원더랜드',summary:'09:45 정문 도착 목표 · 10:30 빨간바지투어 · 18:00–19:00 윈터 원더랜드 입장',note:'빨간바지 베이직 예술팩 1인 예약 완료 · 21일 대영박물관과 22일 내셔널 갤러리 합계 88,000원. Horizon 22는 15:30까지 입장이 어렵다면 The Garden at 120으로 이동해요. 저녁은 동행 예정. 거리가 붐비면 옥스퍼드 서커스에서 지하철로 이동하세요.',stops:[
+{date:'21',dow:'MON',short:'박물관 & 원더랜드',title:'대영박물관 · 조명 산책 · 윈터 원더랜드',summary:'09:45 정문 도착 목표 · 10:30–13:00 빨간바지투어 · 18:00–19:00 윈터 원더랜드 입장',note:'빨간바지 베이직 예술팩 1인 예약 완료 · 21일 대영박물관과 22일 내셔널 갤러리 합계 88,000원. Horizon 22는 14:35 도착해 여유 있게 보고, 당일권이 어렵다면 The Garden at 120으로 이동해요. 저녁은 동행 예정. 거리가 붐비면 옥스퍼드 서커스에서 지하철로 이동하세요.',stops:[
 s('home','Vauxhall 출발','09:00 출발','수신기 대여료 £2와 3.5mm 유선 이어폰 챙기기'),
-s('museum','대영박물관 · 빨간바지투어','09:45 도착 목표 · 10:30 미팅','늦어도 10:00까지 Great Russell Street 정문 도착 → 보안검색 통과 → 건물을 마주 보고 중앙 기둥 8개 중 맨 왼쪽 기둥 앞에서 집합. 상설전 무료 · 자유 관람 포함 14:00까지 계획 · 14:00–14:50 점심'),
-s('horizon22','Horizon 22','15:25 도착–16:10','22 Bishopsgate 58층 · 일반 무료 입장 10:00–17:00 안내 · 입구 QR 또는 아래 링크 → Walk-in tickets for today → 인원과 시간 선택 → 확인 화면 제시. 잔여분 한정이며 조기 입장은 현장 직원에게 문의. 15:30까지 입장이 어려우면 대체 전망대로 이동.'),
-{...s('garden120','The Garden at 120','15:30–16:10','Horizon 22 대신 당일 선택할 수 있는 전망대 · 120 Fenchurch Street, Fen Court 15층 야외 정원 · 무료·예약 불필요 · 겨울 평일 10:00–18:30 · 보안검색 후 입장',true),sub:true},
+s('museum','대영박물관 · 빨간바지투어','09:45 도착 목표 · 10:30–13:00','늦어도 10:00까지 Great Russell Street 정문 도착 → 보안검색 통과 → 건물을 마주 보고 중앙 기둥 8개 중 맨 왼쪽 기둥 앞에서 집합. 상설전 무료 · 자유 관람 포함 13:00 종료 · 13:00–14:00 대영박물관 근처에서 점심'),
+s('horizon22','Horizon 22','14:35 도착–15:50','22 Bishopsgate 58층 · 일반 무료 입장 10:00–17:00 안내 · 입구 QR 또는 아래 링크 → Walk-in tickets for today → 인원과 시간 선택 → 확인 화면 제시. 잔여분 한정이며 조기 입장은 현장 직원에게 문의. 15:30 이전 입장 목표 · 입장이 어려우면 대체 전망대로 이동.'),
+{...s('garden120','The Garden at 120','14:40–15:50','Horizon 22 대신 당일 선택할 수 있는 전망대 · 120 Fenchurch Street, Fen Court 15층 야외 정원 · 무료·예약 불필요 · 겨울 평일 10:00–18:30 · 보안검색 후 입장',true),sub:true},
 s('leicester','레스터 스퀘어','16:45–17:05','Skate Leicester Square 부대 마켓 · 10/31–1/3 · 12/21 마켓 10:00–22:00 · 12/25 휴장 · 마켓 구경 무료, 스케이트는 별도 유료(마지막 21:15)'),
 s('regent','리젠트 스트리트','17:05–17:20','피카딜리 서커스에서 천사 조명을 따라 북쪽으로 걷기'),
 s('carnaby','카나비 스트리트','17:20–17:35','카나비 거리 조명을 보며 리버티 백화점 쪽으로 이동'),
@@ -99,9 +99,9 @@ const travelLegs = {
   ],
   '21': [
     ["home", "museum", "transit", "지하철 + 도보 약 25–40분", "Victoria line → Oxford Circus에서 Central line 환승 → Tottenham Court Road", null, "지하철 £3.00 비혼잡 / £3.10 혼잡"],
-    ["museum", "horizon22", "transit", "Central line + 도보 약 25–35분", "Holborn → Bank, 이후 22 Bishopsgate까지 도보 · 점심 시간 별도", null, "지하철 £3.00 · 비혼잡 시간대"],
+    ["museum", "horizon22", "transit", "Central line + 도보 약 25–35분", "13:00–14:00 점심 후 14:00 출발 · Holborn → Bank, 이후 22 Bishopsgate까지 도보", null, "지하철 £3.00 · 비혼잡 시간대"],
     ["horizon22", "garden120", "walking", "도보 약 5–7분", "The Garden at 120을 고르면 Fenchurch Street의 Fen Court로 이동", null, "도보 무료"],
-    ["garden120", "leicester", "transit", "District·Circle line + 도보 약 25–35분", "어느 전망대에서든 Monument → Embankment, 이후 레스터 스퀘어까지 도보", null, "지하철 £3.10 · 혼잡 시간대"],
+    ["garden120", "leicester", "transit", "District·Circle line + 도보 약 25–35분", "어느 전망대에서든 15:50쯤 출발해 Monument → Embankment, 이후 레스터 스퀘어까지 도보 · 16:45 마켓 시작 전 도착", null, "지하철 £3.10 · 혼잡 시간대"],
     ["leicester", "regent", "walking", "도보 약 8–12분", "17:05부터 이동 시간 포함 · 피카딜리 서커스 경유"],
     ["regent", "carnaby", "walking", "도보 약 5–10분"],
     ["carnaby", "oxfordst", "walking", "도보 약 7–12분", "Oxford Circus 쪽 옥스퍼드 스트리트 기준"],
@@ -395,7 +395,7 @@ photoViewer.addEventListener('close',()=>{photoRequestId++});
 $('timeline').addEventListener('click',e=>{const b=e.target.closest('[data-focus]');if(b)focusStop(+b.dataset.focus)});
 function tick(t){if(!playing)return;if(last)update(Math.min(days[dayIndex].stops.length-1,position+(t-last)/3000*Number($('speed').value)));last=t;if(position>=days[dayIndex].stops.length-1){stop();$('progressText').textContent='오늘의 여행 끝 · 다시 재생할 수 있어요';return}raf=requestAnimationFrame(tick)}
 $('play').onclick=()=>{if(playing){stop();return}if(position>=days[dayIndex].stops.length-1)update(0);playing=true;last=0;map?.closePopup();fit();$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','재생 일시정지');raf=requestAnimationFrame(tick)};$('seek').oninput=()=>{stop();update(Number($('seek').value)/100*(days[dayIndex].stops.length-1))};$('fit').onclick=fit;document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-const checks=['12/18 런던탑 입장권 · 왕관 보석 포함','12/18 해리포터 연극 · 19:00 예매 완료 · Balcony C28','12/19 SnV 옥코스 예약 확정 · 해머스미스 07:30 · 스톤헨지 09:30 보유 메모 완료','12/21 대영박물관 빨간바지투어 · 10:30 예약 완료','12/21 윈터 원더랜드 · 구매 완료 · 18:00–19:00 입장','영국 ETA 승인 여부 확인','12/17·19 교통 파업 및 실제 운행 확인','ISIC · 12월 신청 자격 및 승인 확인','12/22 자연사박물관 · 11:15 무료 예매 완료 · 성인 1명','12/22 내셔널 갤러리 · 단체 입장권 투어사 준비','12/21 Horizon 22 · 15:30 당일권 확인 · 대안 The Garden at 120','12/19 옥스퍼드 과학사 박물관 · 자유시간 선택 · 무료·예약 불필요','12/19 £3 · 3.5mm 이어폰 · 우비 · 스톤헨지 QR 준비','12/19 더트리퍼 기존 투어 전액 환불 입금 확인','12/17 인천 · LHR 짐표와 CZ673 탑승권 확인 · 다싱 더라운지 QR 당일 발급','12/22 내셔널 갤러리 빨간바지투어 · 14:30 예약 완료','12/22 라이온 킹 19:30 · 예매 완료 · Grand Circle E19',
+const checks=['12/18 런던탑 입장권 · 왕관 보석 포함','12/18 해리포터 연극 · 19:00 예매 완료 · Balcony C28','12/19 SnV 옥코스 예약 확정 · 해머스미스 07:30 · 스톤헨지 09:30 보유 메모 완료','12/21 대영박물관 빨간바지투어 · 10:30–13:00 예약 완료','12/21 윈터 원더랜드 · 구매 완료 · 18:00–19:00 입장','영국 ETA 승인 여부 확인','12/17·19 교통 파업 및 실제 운행 확인','ISIC · 12월 신청 자격 및 승인 확인','12/22 자연사박물관 · 11:15 무료 예매 완료 · 성인 1명','12/22 내셔널 갤러리 · 단체 입장권 투어사 준비','12/21 Horizon 22 · 14:35 당일권 확인 · 대안 The Garden at 120','12/19 옥스퍼드 과학사 박물관 · 자유시간 선택 · 무료·예약 불필요','12/19 £3 · 3.5mm 이어폰 · 우비 · 스톤헨지 QR 준비','12/19 더트리퍼 기존 투어 전액 환불 입금 확인','12/17 인천 · LHR 짐표와 CZ673 탑승권 확인 · 다싱 더라운지 QR 당일 발급','12/22 내셔널 갤러리 빨간바지투어 · 14:30 예약 완료','12/22 라이온 킹 19:30 · 예매 완료 · Grand Circle E19',
 '12/17 수건과 체크인 현금 £5 준비 · 22시 이후 £10',
 '12/17 복솔역 도착 30분 전 카톡 · CAFE OPEN 앞에서 다시 연락',
 '12/21·22 수신기 대여료 매일 £2와 3.5mm 유선 이어폰 준비',
