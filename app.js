@@ -5,7 +5,7 @@ const directPhotos={horizon22:'https://thumb.wikimedia.org/wikipedia/commons/thu
 async function loadStopPhotos(){const photos=[...document.querySelectorAll('.stop-thumb[data-photo-key]')];await Promise.all([...new Set(photos.map(el=>el.dataset.photoKey))].map(async key=>{let url=directPhotos[key]||photoCache.get(key);if(url===undefined&&photoPages[key]){try{const endpoint='https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',prop:'pageimages',pithumbsize:'320',titles:photoPages[key],redirects:'1',origin:'*'});const res=await fetch(endpoint);if(!res.ok)throw Error('photo fetch failed');const json=await res.json();url=Object.values(json.query?.pages||{})[0]?.thumbnail?.source||null}catch{url=null}photoCache.set(key,url)}if(!url)return;document.querySelectorAll('.stop-thumb[data-photo-key]').forEach(el=>{if(el.dataset.photoKey!==key)return;el.onerror=()=>{el.hidden=true};el.src=url;el.hidden=false})}));}
 const s=(key,name,time,desc,optional=false)=>({key,name,time,desc,optional});
 const days=[
-{date:'17',dow:'THU',short:'런던에 도착',title:'런던 도착 · 숙소 이동',summary:'09:25 인천 T1 출발 → 베이징 다싱 환승 → 17:55 런던 히스로 T4 도착 예정. 각 공항 현지 시각.',note:'숙소 안내 기준 평소에는 요금이 싼 피카딜리선을 권장하지만(엘리자베스선은 요금이 비싸서 비권장), 12/17 12:00부터 Tube 파업이라 엘리자베스선 + 36번 버스로 이동해요. 엘리자베스선과 버스는 파업과 무관하게 정상 운행돼요. 숙소 안내대로 예상 도착 시간에 30분을 더해 계산하고, 복솔역 도착 30분 전 호스트에게 카톡하세요.',stops:[s('heathrow','히스로공항 T4','17:55–19:45','입국심사·수하물 수령 후 보라색 Elizabeth line 표지를 따라 T4 역으로 이동(도보 약 5분). 피카딜리선은 파업으로 감편·지연될 수 있어요.'),s('paddington','패딩턴역 · Paddington','20:00–20:40','엘리자베스선 직행 약 34분 · £14.60. 개찰구를 나와 지상 버스 정류장 H(Stop H)로 이동해 36번 New Cross Gate 방면 탑승.'),s('home','Vauxhall · 숙소','21:00–22:00','36번에서 Vauxhall Bus Station(Stop C) 하차 후 도보 2–3분. Nando’s Vauxhall Arches 입구 앞 횡단보도를 건너 직진, 작은 CAFE OPEN 간판 앞에서 멈추고 다시 카톡하세요. 간판을 지나치지 마세요. 22시까지 현금 £5, 이후 £10.')]},
+{date:'17',dow:'THU',short:'런던에 도착',title:'런던 도착 · 숙소 이동',summary:'09:25 인천 T1 출발 → 베이징 다싱 환승 → 17:55 런던 히스로 T4 도착 예정. 각 공항 현지 시각.',note:'12/17~20 지하철 파업이 보류돼 숙소가 권장한 피카딜리선을 우선 이용해요. 패딩턴 경유는 지하철 운행 차질 시 대안이에요. 예상 도착 시간에 30분 여유를 두고, Vauxhall 도착 30분 전 호스트에게 카톡하세요.',stops:[s('heathrow','히스로공항 T4','17:55 도착 예정','입국심사·수하물 수령 후 Underground / Piccadilly line 표지를 따라가요.'),s('greenpark','Green Park역 · 환승','탑승 후 약 50–60분','Piccadilly line에서 내려 개찰구 밖으로 나가지 말고 Victoria line 남행(Brixton 방면)으로 환승해요.'),s('home','Vauxhall · 숙소','공항 역에서 약 65–85분','Vauxhall에서 하차 후 Nando’s Vauxhall Arches 입구 앞 횡단보도를 건너 직진. 작은 CAFE OPEN 간판 앞에서 멈추고 다시 카톡하세요. 22시까지 현금 £5, 이후 £10.')]},
 {date:'18',dow:'FRI',short:'왕관 보석 & 랜드마크',title:'런던 주요 명소 · 해리포터 연극',summary:'빅벤·버킹엄궁·런던탑 왕관 보석·타워브리지, 저녁 7시 해리포터 연극 관람.',note:'김슬민 님과 동행 예정(변동 가능). 런던탑 관람 2시간 45분 확보 · 12:30 입장 목표. HRP 공식 달력 기준 12/18 09:00–16:30, 마지막 입장 15:00, 마지막 Yeoman Warder 투어 14:30. 타워브리지 이후 극장 이동 및 간단한 저녁 시간 확보. 왕관 보석 전시실 사진 촬영 금지. 18:30까지 Palace Theatre에 도착하세요. 공연 예매 확정 · Balcony C열 28번 · 난간 시야 제한 및 좁은 다리 공간 안내.',stops:[s('home','Vauxhall 출발','09:00–10:00','웨스트민스터로 이동'),s('bigben','빅벤 · 웨스트민스터','10:00–10:30','국회의사당과 빅벤 외관 사진'),s('park','세인트제임스 파크','10:30–11:00','공원을 지나 버킹엄궁 방향 산책'),s('palace','버킹엄궁','11:00–11:25','외관 구경 후 런던탑으로 이동'),s('tower','런던탑 · Crown Jewels 💎','12:30–15:15','12:30 입장 목표 · 성인 £38(기부금 제외) · 왕관 보석 포함 · 12/18 09:00–16:30, 마지막 입장 15:00 · 회차 잔여석 확인 필요'),s('borough','버러마켓','15:45–15:55','12/18 금요일 10:00–17:00 · 무료 · 식품 매대는 재고나 준비 상황에 따라 조기 마감 가능'),{...s('risotto','Turnips · Wild Mushroom Risotto','15:55–16:25','Three Crown Square · 43 Borough Market · 금요일 10:00–17:00, 월요일 휴무 · 가격과 맛보기 제공 여부 현장 확인 · 지도 핀은 매대 구역 근사 위치'),sub:true},s('bridge','타워브리지','16:25–17:00','다리 외관 · 템스강 풍경 촬영'),s('theatre','Palace Theatre · 해리포터 연극 🎭','18:30–21:55','19:00 공연 확정 · 18:30까지 도착 · Balcony C열 28번 · £30 · 난간 시야 제한 · 공식 예매: https://nimaxtheatres.com/shows/harry-potter-cursed-child/'),s('home','Vauxhall 숙소 복귀','22:00 이후','극장에서 Vauxhall로 이동 · 운행편 확인')]},
 {
   date:'19', dow:'SAT', short:'SnV 옥코스 · 예약 확정',
@@ -13,7 +13,7 @@ const days=[
   summary:'솔앤비투어(SnV) 예약 확정 · 07:30 해머스미스역 King St 출구 쪽 스타벅스 앞 집합 · 07:40 정시 출발 · 19:30경 같은 역 해산',
   note:'김밥 포함 · 포토 후기 할인 옵션. 수신기 사용료와 기사 팁 합계 £3은 현금 또는 계좌이체. 3.5mm 유선 이어폰 필수(무료 대여 가능, 파손 시 £3). 우산이나 우비 준비. 차량에서 음식 섭취와 뜨거운 음료 반입은 제한되며 뚜껑 있는 찬 음료는 가능. 하차할 때는 짐을 모두 챙기고 가이드 설명 녹음은 삼가세요.',
   stops:[
-    s('home','Vauxhall 숙소 출발','06:10 권장','07:10까지 집결지 도착이 목표. 첫차와 파업 영향을 확인하고 운행 차질 시 바로 택시로 이동.'),
+    s('home','Vauxhall 숙소 출발','06:10 권장','07:10까지 집결지 도착이 목표. 당일 첫차와 운행 상태를 확인하고 운행 차질 시 바로 택시로 이동.'),
     s('hammersmith','해머스미스역 · 스타벅스 앞','07:30 집합 · 07:40 출발','District / Piccadilly 역 Broadway 쇼핑센터 안 King St 방향 출구. 물 구입과 화장실은 미리 마치고 가이드에게 이름 확인 후 차량으로 이동. 지각 시 별도 연락 없이 출발하며 환불 불가. 지도 핀은 역 주변 임시 위치.'),
     s('stone','스톤헨지','09:30 입장권','성인 1명 £27.03 결제 완료. 기존 표로 참여 가능하다는 SnV 답변을 받았고 예약 메모에도 기재했어요. 입장 QR 준비.'),
     s('bibury','코츠월드 · 바이버리','스톤헨지 다음','시냇가를 따라 아링턴 로의 석회암 직공 주택을 둘러보는 마을.'),
@@ -24,10 +24,10 @@ const days=[
     s('bodleian','보들리언 도서관','워킹 투어','대학 도서관 외관과 안뜰 중심'),
     s('sheldonian','셸도니언 극장','워킹 투어','크리스토퍼 렌이 설계한 대학 행사장. 바로 옆이 과학사 박물관이에요.'),
     s('oxfordscience','옥스퍼드 과학사 박물관','자유시간 중 20–30분 · 선택','아인슈타인 칠판 관람. 무료 · 개인 예약 불필요 · 토요일 10:00–17:00, 마지막 입장 16:50. 자유시간이 먼저라면 먼저 방문하고, 집결지까지 걸어갈 시간과 15분 여유가 부족하면 생략하세요.',true),
-    s('hammersmithReturn','런던 복귀 · 해머스미스역','19:30경 해산 예정','해산 전 Citymapper에서 Underground를 제외하고 복스홀까지 검색하세요. 철도 운행 시 켄싱턴 올림피아역으로 도보 이동. 버스는 만원, 택시는 배차 지연·요금 급등 가능. 핀은 역 대표 위치.'),
+    s('hammersmithReturn','런던 복귀 · 해머스미스역','19:30경 해산 예정','해산 전 지하철과 철도 운행을 확인하세요. District line 동행 → Victoria → Victoria line 남행도 가능해요. 철도 운행 시 켄싱턴 올림피아역으로 도보 이동. 버스는 만원, 택시는 배차 지연·요금 급등 가능. 핀은 역 대표 위치.'),
     s('olympia','켄싱턴 올림피아역','19:55경 도착 · 20:17 탑승 목표','솔앤비 안내 기준 도보 약 25분. 19:56편은 촉박해요. 토요일 정규 시간표 기준 20:17 → 20:27, 다음 오버그라운드는 20:27 → 20:38. 당일 전광판 우선. 핀은 역 부근 임시 위치.'),
     s('clapham','클래펌 정션 · 철도 환승','20:27경 도착 예상','South Western Railway(SWR) 출발 전광판에서 London Waterloo행 중 Vauxhall 정차 여부를 꼭 확인하세요.'),
-    s('home','Vauxhall 숙소 복귀','20:45–21:05 예상','20:17 열차 탑승 기준. 복스홀역에서 숙소까지 걸어서 약 2분. 파업 혼잡과 투어 종료 시각에 따라 달라져요.')
+    s('home','Vauxhall 숙소 복귀','20:45–21:05 예상','20:17 열차 탑승 기준. 복스홀역에서 숙소까지 걸어서 약 2분. 당일 혼잡과 투어 종료 시각에 따라 달라져요.')
   ]
 },
 {date:'20',dow:'SUN',short:'골목 & 크리스마스 마켓',title:'노팅힐 · 시내 관광 · 크리스마스 마켓',summary:'노팅힐의 파스텔 골목과 포토벨로 특별 일요 마켓, 저녁 크리스마스 마켓.',note:'김슬민 님과 낮 일정, 김은재 님은 마켓부터 합류 예정(변동 가능). Daunt Books 노팅힐점은 일요일 11:00–18:00. 포토벨로 특별 일요 마켓은 10:00–16:00. 사우스뱅크 → 런던브리지 이동은 도보 또는 교통 이용.',stops:[s('home','Vauxhall 출발','09:00–09:50','아침 후 노팅힐 이동'),s('notting','노팅힐','09:50–10:00','파스텔 주택가를 지나 마켓으로 이동'),{...s('portobello','포토벨로 마켓 · 크리스마스 특별 일요 마켓','10:00–12:00','2026 Winter Sunday Markets: 12월 6·13·20일 10:00–16:00 · 무료 · 예약 불필요 · 빈티지, 선물, 간식 · 개별 매대 마감은 현장 확인'),sub:true},s('daunt','Daunt Books · 노팅힐','12:00–12:20','21 Kensington Park Road · 일요일 11:00–18:00'),s('notting','노팅힐 브런치','12:20–12:45','장소 선택 전 · Ladbroke Arms는 12/20 점심 1인 빈자리 없음(11/28 조회), 피쉬앤칩스 £27 + 12.5% 서비스료(공개 일요일 메뉴)'),s('covent','코벤트가든','13:15–14:15','크리스마스 장식 · 쇼핑'),s('neal','닐스야드','14:15–14:50','작은 골목 · 카페'),s('piccadilly','피카딜리 서커스','14:50–15:10','광장과 주변 거리 산책'),s('waterstones','Waterstones · Piccadilly','15:10–15:45','대형 서점 구경 · 주변 Tesco도 확인'),s('southbank','Southbank Winter Market','16:15–17:30','11/2 개장 · 12/20 매대 11:00–22:00, 바 23:00까지 · 무료, 마켓 예약 불필요 · 12/25·12/31·1/1 휴장, 1/3부터 종료'),s('river','Winter by the River','18:15–19:45','11/10–1/3 · 12/20 11:00–22:00 · 마켓 무료, 컬링 별도 · 12/25 휴장 · 12/24·1/3 17:00, 12/31 21:00 종료 · 매대별 마감 미공개'),s('home','저녁 · 숙소 복귀','20:00 이후','자유롭게 저녁 후 휴식')]},
@@ -54,22 +54,22 @@ s('home','숙소 복귀','22:00 출발 · 22:45 전후 도착','퇴장 혼잡 �
 
 const travelLegs = {
   '17': [
-    ["heathrow", "paddington", "transit", "Elizabeth line 직행 약 34–40분", "T4 승강장 → Paddington · 배차 약 15분 · 터미널에서 역까지 도보 약 5분 · 갈아타지 않고 한 번에", "Tube가 정상 운행하면 숙소 권장 경로(Piccadilly line → Green Park → Victoria line)도 가능하지만 파업일엔 지연·감편 위험이 있어요", "Elizabeth line £14.60 · 시간대와 무관한 단일 요금 · 파업일에도 정상 운행"],
-    ["paddington", "home", "transit", "36번 버스 약 30–35분", "Paddington Station (Stop H) → Vauxhall Bus Station (Stop C) · New Cross Gate 방면", "택시·우버 약 20분 · £23–32 (TfL 택시 요금표 4마일·20–22시 기준) · 캐리어 때문에 버스가 부담되면 이 방법", "버스 £1.85 · 첫 탑승 후 60분 내 버스 환승 무료 · 엘리자베스선과 합쳐 1–6존 일일 상한 £16.30"]
+    ["heathrow", "greenpark", "transit", "Piccadilly line 약 50–60분", "히스로 T4에서 Underground / Piccadilly line 표지 → 런던 시내 방면 → Green Park 하차", "운행 차질 시 Elizabeth line → Paddington → 36번 버스(New Cross Gate 방면) → Vauxhall Bus Station. 출발 전 TfL에서 정류장과 우회 여부 확인.","같은 카드 또는 기기로 승차·하차 태그"],
+    ["greenpark", "home", "transit", "Victoria line + 도보 약 15–25분", "개찰구 안에서 Victoria line 남행(Brixton 방면)으로 환승 → Victoria → Pimlico → Vauxhall → 숙소 도보 약 2분"]
   ],
   '18': [
-    ["home", "bigben", "transit", "지하철 운행 시 약 20–30분", "Vauxhall → Victoria line → Green Park → Jubilee line → Westminster. 두 노선 모두 오전 파업 영향 가능.", "87번 버스 약 15–30분 또는 도보 약 25–30분 · 버스 £1.85 · 도보 무료", "지하철 £3.00 비혼잡 / £3.10 혼잡"],
+    ["home", "bigben", "transit", "지하철 운행 시 약 20–30분", "Vauxhall → Victoria line → Green Park → Jubilee line → Westminster.", "87번 버스 약 15–30분 또는 도보 약 25–30분 · 버스 £1.85 · 도보 무료", "지하철 £3.00 비혼잡 / £3.10 혼잡"],
     ["bigben", "park", "walking", "도보 약 8–12분", "Parliament Square를 지나 공원 동쪽으로"],
     ["park", "palace", "walking", "도보 약 8–15분", "공원 산책로에서 Buckingham Palace 방향"],
-    ["palace", "tower", "transit", "District line 운행 시 약 30–45분", "버킹엄궁 → St James’s Park역 도보 → District line → Tower Hill. 정오 이후에도 감편 가능 · 12:15 입장 준비.", "Charing Cross 인근까지 도보 + 15번 버스 약 45–60분 · 버스 £1.85", "지하철 £3.00 비혼잡 / £3.10 혼잡"],
+    ["palace", "tower", "transit", "District line 운행 시 약 30–45분", "버킹엄궁 → St James’s Park역 도보 → District line → Tower Hill. 12:15 입장 준비.", "Charing Cross 인근까지 도보 + 15번 버스 약 45–60분 · 버스 £1.85", "지하철 £3.00 비혼잡 / £3.10 혼잡"],
     ["tower", "borough", "walking", "도보 약 20–25분", "London Bridge를 건너 Borough Market으로"],
     ["borough", "risotto", "walking", "시장 안 도보 약 2–5분", "매대 위치는 현장 안내 확인"],
     ["risotto", "bridge", "walking", "도보 약 15–20분", "템스강 남쪽 산책로 이용"],
     ["bridge", "theatre", "transit", "District line 운행 시 약 30–45분", "타워브리지에서 Tower Hill역까지 도보 → District line → Embankment → 극장까지 도보. 18:30 도착 목표.", "Tower Hill 쪽에서 15번 버스 + 도보 약 40–60분 · 버스 £1.85", "지하철 £3.00 비혼잡 / £3.10 혼잡"],
-    ["theatre", "home", "transit", "Victoria line + 도보 약 25–35분", "극장에서 Green Park역까지 도보 → Victoria line → Vauxhall. TfL은 18:00경부터 정상 운행을 예상해요.", "Trafalgar Square에서 87번 버스 + 도보 약 25–40분 · 버스 £1.85", "지하철 £3.00 · 공연 후 비혼잡 시간대"]
+    ["theatre", "home", "transit", "Victoria line + 도보 약 25–35분", "극장에서 Green Park역까지 도보 → Victoria line → Vauxhall.", "Trafalgar Square에서 87번 버스 + 도보 약 25–40분 · 버스 £1.85", "지하철 £3.00 · 공연 후 비혼잡 시간대"]
   ],
   '19': [
-    ['home','hammersmith','transit','지하철 + 도보 약 40–60분','Vauxhall → Victoria → Hammersmith · 07:10 도착 목표','지연 시 택시로 Hammersmith Broadway 이동','지하철 약 £3 · 주말 예상'],
+    ['home','hammersmith','transit','지하철 + 도보 약 40–60분','Vauxhall → Victoria line 북행 → Victoria역에서 District line 서행 → Hammersmith · 07:10 도착 목표','지연 시 택시로 Hammersmith Broadway 이동','지하철 약 £3 · 주말 예상'],
     ['hammersmith','stone','driving','투어 차량 약 1시간 50분','07:40 정시 출발 · 도로 상황에 따라 변동'],
     ['stone','bibury','driving','투어 차량 약 1시간 30분–2시간','이후 차량 이동은 투어비 포함'],
     ['bibury','burford','driving','버포드 기준 차량 약 15–25분','두 번째 마을은 가이드 안내 우선'],
@@ -85,11 +85,11 @@ const travelLegs = {
     ['clapham','home','transit','SWR 열차 약 5–10분 + 환승·대기 10–20분','Vauxhall에서 하차 후 숙소까지 도보 약 2분.',null,'같은 카드 또는 기기로 승차·하차 태그']
   ],
   '20': [
-    ["home", "notting", "transit", "지하철 운행 시 약 35–50분", "Vauxhall → Victoria line → Oxford Circus → Central line → Notting Hill Gate. 오전에는 두 노선 모두 감편 가능.", "452번 버스 + 도보 약 45–65분 · 버스 £1.85", "지하철 £3.00 · 주말 비혼잡 요금"],
+    ["home", "notting", "transit", "지하철 운행 시 약 35–50분", "Vauxhall → Victoria line → Oxford Circus → Central line → Notting Hill Gate.", "Vauxhall Bus Station G에서 452번 Notting Hill Gate 방면 + 도보 약 45–65분 · 버스 £1.85", "지하철 £3.00 · 주말 비혼잡 요금"],
     ["notting", "portobello", "walking", "도보 약 10–15분", "Portobello Road를 따라 이동"],
     ["portobello", "daunt", "walking", "도보 약 5–12분", "마켓에서 둘러본 위치에 따라 변동"],
     ["daunt", "notting", null, "주변 식당까지 도보 약 5–15분", "브런치 장소 확정 후 조정"],
-    ["notting", "covent", "transit", "Central line 운행 시 약 30–45분", "Notting Hill Gate → Tottenham Court Road → 코벤트가든까지 도보. 정오 이후에도 회복 중 감편 가능.", "94번 버스 + 도보 약 45–65분 · 버스 £1.85", "지하철 £3.00 · 주말 비혼잡 요금"],
+    ["notting", "covent", "transit", "Central line 운행 시 약 30–45분", "Notting Hill Gate → Tottenham Court Road → 코벤트가든까지 도보.", "94번 버스 + 도보 약 45–65분 · 버스 £1.85", "지하철 £3.00 · 주말 비혼잡 요금"],
     ["covent", "neal", "walking", "도보 약 5–8분"],
     ["neal", "piccadilly", "walking", "도보 약 10–15분"],
     ["piccadilly", "waterstones", "walking", "도보 약 2–4분"],
@@ -126,10 +126,10 @@ const travelLegs = {
 };
 
 const strikeNotices = {
-  '17': '12/17 12:00~12/18 11:59 파업 예정. Tube는 대부분 노선이 운행하지만 감편·지연되고, TfL은 21:00까지 이동을 마치라고 안내해요. 엘리자베스선·DLR·오버그라운드·버스·트램은 정상 운행(혼잡 가능)이라 17일 저녁은 엘리자베스선 + 36번 버스로 이동하세요. 숙소가 권한 피카딜리선은 평소 기준이에요.',
-  '18': '11:59까지 파업 예정. 오전 Circle·Piccadilly·Waterloo & City는 운행하지 않을 전망이며 다른 Tube 노선도 감편될 수 있어요. 정오부터 점차 회복, 약 18:00 정상화 예상이에요.',
-  '19': '12/19 12:00~12/20 11:59 파업 예정. 대부분 노선은 10:00 전까지 운행 예정이나 예외가 있어요. 아침에는 Victoria·District 첫차, 저녁에는 오버그라운드와 일반 철도 운행을 확인하세요.',
-  '20': '11:59까지 파업 예정. 오전 Circle·Piccadilly·Waterloo & City는 운행하지 않을 전망이며 Victoria·Central도 감편될 수 있어요. 정오부터 점차 회복, 약 18:00 정상화 예상이에요.'
+  '17': '12/17~18과 12/19~20에 예정됐던 지하철 파업은 모두 보류됐어요(12/15 RMT 발표). 히스로에서는 숙소 권장 피카딜리선을 우선 이용하세요.',
+  '18': '이날 오전까지 예정됐던 지하철 파업은 보류됐어요. 출발 직전에 실시간 운행만 확인하세요.',
+  '19': '이날 정오부터 예정됐던 지하철 파업은 보류됐어요. 아침 해머스미스 집결에는 기존 지하철 경로를 이용하고, 저녁 귀환은 당일 운행 상태를 확인하세요.',
+  '20': '이날 오전까지 예정됐던 지하철 파업은 보류됐어요. 노팅힐까지 지하철이 기본이고 452번 버스는 대안이에요.'
 };
 
 function renderTravelGuide(day) {
@@ -137,7 +137,7 @@ function renderTravelGuide(day) {
   return `<p>이동 시간은 예상 범위예요. 교통편 대기·환승과 혼잡에 따라 달라질 수 있어요.</p>
     <p>요금은 성인 비접촉 결제 편도 기준이에요. 버스는 같은 카드나 기기로 첫 승차 후 1시간 안에 환승하면 추가 요금이 없어요. 시내 1–2존 일일 상한은 £8.90, 버스·트램만 타면 £5.55예요.</p>
     ${notice ? `<p><strong>지하철 파업 안내</strong> ${notice}</p>
-      <a href="https://tfl.gov.uk/status-updates/strikes" target="_blank" rel="noopener">TfL 파업 공지 ↗</a> · ` : ''}
+      <a href="https://www.rmt.org.uk/news/tube-strikes-suspended/" target="_blank" rel="noopener">RMT 파업 보류 발표 ↗</a> · <a href="https://tfl.gov.uk/status-updates/strikes" target="_blank" rel="noopener">TfL 파업 공지 ↗</a> · ` : ''}
     <a href="https://tfl.gov.uk/tube-dlr-overground/status/" target="_blank" rel="noopener">TfL 실시간 운행 상태 ↗</a> · <a href="https://tfl.gov.uk/fares/find-fares/single-fare-finder" target="_blank" rel="noopener">TfL 편도 요금 ↗</a> · <a href="https://tfl.gov.uk/how-to-pay/pay-as-you-go/fare-capping" target="_blank" rel="noopener">일일 상한 ↗</a>
     ${day.date === '23' ? ' · <a href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener">National Rail 운행 확인 ↗</a>' : ''}`;
 }
@@ -150,8 +150,8 @@ const stationPhotos = {
 };
 
 const transitTips = {
-  '17/heathrow/paddington': ['T4 도착층에서 보라색 Elizabeth line 표지를 따라 역으로 내려가요. 전광판에서 Paddington 정차 열차를 확인하고, 승차할 때와 패딩턴 개찰구에서 같은 카드·기기로 태그하세요. 요금은 £14.60으로 시간대와 상관없어요. 파업일에는 사람이 많으니 배차 약 15분을 감안해 한 대 일찍 타세요.'],
-  '17/paddington/home': ['패딩턴역 지상으로 나와 Stop H에서 36번 New Cross Gate 방면 탑승 → Vauxhall Bus Station(Stop C) 하차 후 도보 2–3분. 버스는 £1.85이고 첫 탑승 후 60분 안의 버스 환승은 무료예요. 큰 캐리어는 20시대 혼잡을 감안해 문가 쪽에 서세요. 짐 때문에 버스가 부담되면 패딩턴에서 택시·우버로 약 20분(£23–32)에 복솔까지 갈 수 있어요.', 'vauxhall'],
+  '17/heathrow/greenpark': ['T4 도착층에서 Underground / Piccadilly line 표지를 따라가요. Elizabeth line과는 승강장이 달라요. 런던 시내 방면 열차에 타고 Green Park에서 내려요.'],
+  '17/greenpark/home': ['역 밖으로 나가지 말고 Victoria line southbound(남행), Brixton 방면 표지를 따라가요. Vauxhall에서 하차해 Bus Station 또는 National Rail 표지로 나와요.', 'vauxhall'],
   '18/home/bigben': ['Victoria line northbound (Walthamstow Central 방향) → Green Park에서 Jubilee line eastbound → Westminster. 역에서 Houses of Parliament / Westminster Bridge 표지를 찾아요.', 'vauxhall'],
   '18/palace/tower': ['St James’s Park에서 District line eastbound. 전광판에 Tower Hill이 정차역으로 표시되는지 확인하고, 도착 후 Tower of London 표지를 따라가요.'],
   '18/bridge/theatre': ['타워브리지 북쪽에서 Tower Hill역으로 가서 District line westbound → Embankment. 도착하면 Strand / Charing Cross 쪽으로 나와 극장까지 걸어요.'],
@@ -263,7 +263,7 @@ function renderTravelLeg(day, index) {
 const $=id=>document.getElementById(id);
 const stopNumber=(stops,n)=>{const main=stops.slice(0,n+1).filter(x=>!x.sub).length;return stops[n].sub?`${main}-${stops.slice(0,n+1).reverse().findIndex(x=>!x.sub)}`:String(main)};
 const mapPlaces={lyceum:"Lyceum Theatre, 21 Wellington Street, London WC2E 7RQ",va:'Victoria and Albert Museum, Cromwell Road, London SW7 2RL',vacafe:'V&A Main Café, Victoria and Albert Museum, Cromwell Road, London SW7 2RL',nhm:'Natural History Museum, Cromwell Road, London SW7 5BD, UK',portobello:'Portobello Road Market, London W11 1LJ, UK',
-home:'Vauxhall Station, London, UK',bigben:'Big Ben, Westminster, London, UK',park:"St James's Park, London, UK",palace:'Buckingham Palace, London, UK',tower:'Tower of London, London, UK',borough:'Borough Market, London, UK',risotto:'Turnips, 43 Borough Market, Three Crown Square, London SE1 9AH, UK',bridge:'Tower Bridge, London, UK',theatre:'Palace Theatre, 113 Shaftesbury Avenue, London, UK',heathrow:'Heathrow Terminal 4, London, UK',stone:'Stonehenge, Salisbury, UK',hammersmith:'Starbucks Coffee, Broadway, Hammersmith, London',olympia:'Kensington (Olympia) Rail Station, London, UK',hammersmithReturn:'Hammersmith Broadway, London W6',bourton:'Bourton-on-the-Water, Gloucestershire, UK',christchurch:'Christ Church, Oxford, UK',merton:'Merton College, Oxford, UK',univ:'University College, High Street, Oxford, UK',radcliffe:'Radcliffe Camera, Radcliffe Square, Oxford, UK',bodleian:'Bodleian Library, Oxford, UK',sighs:'Bridge of Sighs, Oxford, UK',sheldonian:'Sheldonian Theatre, Oxford, UK',oxfordscience:'History of Science Museum, Broad Street, Oxford OX1 3AZ, UK',blackwell:'Blackwell’s Bookshop, Oxford, UK',martyrs:'Martyrs Memorial, Oxford, UK',bibury:'Bibury, Cotswolds, UK',burford:'Burford, Oxfordshire, UK',oxford:'Oxford, UK',notting:'Notting Hill, London, UK',covent:'Covent Garden, London, UK',neal:"Neal's Yard, London, UK",piccadilly:'Piccadilly Circus, London, UK',southbank:'Southbank Centre Winter Market, London, UK',river:'London Bridge City, London, UK',museum:'The British Museum, Great Russell Street, London, UK',leicester:'Leicester Square, London, UK',mm:"M&M's World London, Leicester Square, UK",winter:'Hyde Park Winter Wonderland, London, UK',gallery:'The National Gallery, Trafalgar Square, London, UK',regent:'Regent Street, London, UK',carnaby:'Carnaby Street, London, UK',marble:'Marble Arch, London, UK',oxfordst:'Oxford Circus, London, UK',englishrose:'The English Rose Cafe and Tea Shop, 4 Lower Grosvenor Place, London SW1W 0EJ, UK',daunt:'Daunt Books, 21 Kensington Park Road, London, UK',waterstones:'Waterstones Piccadilly, 203 Piccadilly, London, UK',greenpark:'Green Park, London, UK',chipotle:'Chipotle Mexican Grill, 114-116 Charing Cross Road, London, UK',clapham:'Clapham Junction Station, London, UK',gatwick:'Gatwick Airport, UK',sky:'Sky Garden Entrance, 1 Sky Garden Walk, London EC3M 8AF, UK',horizon22:'Horizon 22, 22 Bishopsgate, London EC2N 4BQ, UK',garden120:'The Garden at 120, 120 Fenchurch Street, London EC3M 5BA, UK',liverpool:'Liverpool Street Station, London, UK'};
+home:'Vauxhall Station, London, UK',bigben:'Big Ben, Westminster, London, UK',park:"St James's Park, London, UK",palace:'Buckingham Palace, London, UK',tower:'Tower of London, London, UK',borough:'Borough Market, London, UK',risotto:'Turnips, 43 Borough Market, Three Crown Square, London SE1 9AH, UK',bridge:'Tower Bridge, London, UK',theatre:'Palace Theatre, 113 Shaftesbury Avenue, London, UK',heathrow:'Heathrow Terminal 4, London, UK',stone:'Stonehenge, Salisbury, UK',hammersmith:'Starbucks Coffee, Broadway, Hammersmith, London',olympia:'Kensington (Olympia) Rail Station, London, UK',hammersmithReturn:'Hammersmith Broadway, London W6',bourton:'Bourton-on-the-Water, Gloucestershire, UK',christchurch:'Christ Church, Oxford, UK',merton:'Merton College, Oxford, UK',univ:'University College, High Street, Oxford, UK',radcliffe:'Radcliffe Camera, Radcliffe Square, Oxford, UK',bodleian:'Bodleian Library, Oxford, UK',sighs:'Bridge of Sighs, Oxford, UK',sheldonian:'Sheldonian Theatre, Oxford, UK',oxfordscience:'History of Science Museum, Broad Street, Oxford OX1 3AZ, UK',blackwell:'Blackwell’s Bookshop, Oxford, UK',martyrs:'Martyrs Memorial, Oxford, UK',bibury:'Bibury, Cotswolds, UK',burford:'Burford, Oxfordshire, UK',oxford:'Oxford, UK',notting:'Notting Hill, London, UK',covent:'Covent Garden, London, UK',neal:"Neal's Yard, London, UK",piccadilly:'Piccadilly Circus, London, UK',southbank:'Southbank Centre Winter Market, London, UK',river:'London Bridge City, London, UK',museum:'The British Museum, Great Russell Street, London, UK',leicester:'Leicester Square, London, UK',mm:"M&M's World London, Leicester Square, UK",winter:'Hyde Park Winter Wonderland, London, UK',gallery:'The National Gallery, Trafalgar Square, London, UK',regent:'Regent Street, London, UK',carnaby:'Carnaby Street, London, UK',marble:'Marble Arch, London, UK',oxfordst:'Oxford Circus, London, UK',englishrose:'The English Rose Cafe and Tea Shop, 4 Lower Grosvenor Place, London SW1W 0EJ, UK',daunt:'Daunt Books, 21 Kensington Park Road, London, UK',waterstones:'Waterstones Piccadilly, 203 Piccadilly, London, UK',greenpark:'Green Park Underground Station, London, UK',chipotle:'Chipotle Mexican Grill, 114-116 Charing Cross Road, London, UK',clapham:'Clapham Junction Station, London, UK',gatwick:'Gatwick Airport, UK',sky:'Sky Garden Entrance, 1 Sky Garden Walk, London EC3M 8AF, UK',horizon22:'Horizon 22, 22 Bishopsgate, London EC2N 4BQ, UK',garden120:'The Garden at 120, 120 Fenchurch Street, London EC3M 5BA, UK',liverpool:'Liverpool Street Station, London, UK'};
 const stopSources = {
   heathrow: [['TfL 파업 안내', 'https://tfl.gov.uk/status-updates/strikes'], ['히스로 엘리자베스선 요금·운행', 'https://www.londonairports.uk/heathrow/elizabeth-line']],
   paddington: [['36번 노선·정류장', 'https://tfl.gov.uk/bus/route/36'], ['TfL 편도 요금 찾기', 'https://tfl.gov.uk/fares/find-fares/single-fare-finder'], ['택시 요금표(4마일 £23–32)', 'https://tfl.gov.uk/how-to-pay/check-travel-costs/taxi-fares'], ['패딩턴 실시간 출발', 'https://www.nationalrail.co.uk/live-trains/departures/paddington/']],
@@ -326,7 +326,7 @@ function meetingInfo(date, key) {
       ${photo('nandos', '① 숙소 안내 카드 · 만나는 장소와 공항별 교통')}
       ${photo('cafe-open', '② 난도스 출입구 앞 건널목을 건너 직진 → CAFE OPEN 간판 앞에서 멈춤')}
       <p><strong>찾아가는 길</strong> · 난도스 치킨 출입구 앞 건널목을 건너서 안내 사진의 건물 쪽으로 직진하세요. 이동 전면에 ‘CAFE OPEN’ 간판이 작게 보이고, <strong>간판 도착 후 카톡</strong>을 보내면 돼요. 간판을 지나가지 마세요.</p>
-      <p><strong>히스로 공항</strong> · 평소에는 요금이 싼 피카딜리선(Piccadilly line)을 타라고 안내돼 있어요(엘리자베스선은 요금이 비싸서 비권장). <strong>12/17은 Tube 파업이라 엘리자베스선 + 36번 버스</strong>로 오세요.</p>
+      <p><strong>히스로 공항</strong> · 12/17 파업이 보류되어 <strong>Piccadilly line → Green Park → Victoria line 남행(Brixton 방면) → Vauxhall</strong>을 우선 이용하세요. Elizabeth line + 패딩턴 경유는 지하철 운행 차질 시 대안이에요.</p>
       <p><strong>개트윅 공항</strong> · 런던브릿지역으로는 가지 마세요. Clapham Junction에서 내려 환승해 Vauxhall역 또는 Victoria역으로 오세요.</p>
       <p><strong>도착 시간</strong> · 항공편 도착 시각 + 연락·수하물 시간에 <strong>30분을 더해서</strong> 계산하세요. 복솔역 도착 30분 전에 호스트에게 카톡으로 알려 주세요.</p>
       <p><strong>기억할 점</strong> · 런던 지하철은 일부 구간에서 와이파이가 되지 않아요. 런던은 핸드폰 도난이 많으니 손에 든 폰을 조심하세요. 카톡이 너무 늦은 밤에 도착해 체크인이 어려우면 다음 날 오세요.</p>
@@ -395,7 +395,7 @@ photoViewer.addEventListener('close',()=>{photoRequestId++});
 $('timeline').addEventListener('click',e=>{const b=e.target.closest('[data-focus]');if(b)focusStop(+b.dataset.focus)});
 function tick(t){if(!playing)return;if(last)update(Math.min(days[dayIndex].stops.length-1,position+(t-last)/3000*Number($('speed').value)));last=t;if(position>=days[dayIndex].stops.length-1){stop();$('progressText').textContent='오늘의 여행 끝 · 다시 재생할 수 있어요';return}raf=requestAnimationFrame(tick)}
 $('play').onclick=()=>{if(playing){stop();return}if(position>=days[dayIndex].stops.length-1)update(0);playing=true;last=0;map?.closePopup();fit();$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','재생 일시정지');raf=requestAnimationFrame(tick)};$('seek').oninput=()=>{stop();update(Number($('seek').value)/100*(days[dayIndex].stops.length-1))};$('fit').onclick=fit;document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-const checks=['12/18 런던탑 입장권 · 왕관 보석 포함','12/18 해리포터 연극 · 19:00 예매 완료 · Balcony C28','12/19 SnV 옥코스 예약 확정 · 해머스미스 07:30 · 스톤헨지 09:30 보유 메모 완료','12/21 대영박물관 빨간바지투어 · 10:30–13:00 예약 완료','12/21 윈터 원더랜드 · 구매 완료 · 18:00–19:00 입장','영국 ETA 승인 여부 확인','12/17·19 교통 파업 및 실제 운행 확인','ISIC · 12월 신청 자격 및 승인 확인','12/22 자연사박물관 · 11:15 무료 예매 완료 · 성인 1명','12/22 내셔널 갤러리 · 단체 입장권 투어사 준비','12/21 Horizon 22 · 14:35 당일권 확인 · 대안 The Garden at 120','12/19 옥스퍼드 과학사 박물관 · 자유시간 선택 · 무료·예약 불필요','12/19 £3 · 3.5mm 이어폰 · 우비 · 스톤헨지 QR 준비','12/19 더트리퍼 기존 투어 전액 환불 입금 확인','12/17 인천 · LHR 짐표와 CZ673 탑승권 확인 · 다싱 더라운지 QR 당일 발급','12/22 내셔널 갤러리 빨간바지투어 · 14:30 예약 완료','12/22 라이온 킹 19:30 · 예매 완료 · Grand Circle E19',
+const checks=['12/18 런던탑 입장권 · 왕관 보석 포함','12/18 해리포터 연극 · 19:00 예매 완료 · Balcony C28','12/19 SnV 옥코스 예약 확정 · 해머스미스 07:30 · 스톤헨지 09:30 보유 메모 완료','12/21 대영박물관 빨간바지투어 · 10:30–13:00 예약 완료','12/21 윈터 원더랜드 · 구매 완료 · 18:00–19:00 입장','영국 ETA 승인 여부 확인','12/17·19 파업 보류 확인 · 당일 실제 운행 확인','ISIC · 12월 신청 자격 및 승인 확인','12/22 자연사박물관 · 11:15 무료 예매 완료 · 성인 1명','12/22 내셔널 갤러리 · 단체 입장권 투어사 준비','12/21 Horizon 22 · 14:35 당일권 확인 · 대안 The Garden at 120','12/19 옥스퍼드 과학사 박물관 · 자유시간 선택 · 무료·예약 불필요','12/19 £3 · 3.5mm 이어폰 · 우비 · 스톤헨지 QR 준비','12/19 더트리퍼 기존 투어 전액 환불 입금 확인','12/17 인천 · LHR 짐표와 CZ673 탑승권 확인 · 다싱 더라운지 QR 당일 발급','12/22 내셔널 갤러리 빨간바지투어 · 14:30 예약 완료','12/22 라이온 킹 19:30 · 예매 완료 · Grand Circle E19',
 '12/17 수건과 체크인 현금 £5 준비 · 22시 이후 £10',
 '12/17 복솔역 도착 30분 전 카톡 · CAFE OPEN 앞에서 다시 연락',
 '12/21·22 수신기 대여료 매일 £2와 3.5mm 유선 이어폰 준비',
