@@ -54,7 +54,7 @@ s('home','숙소 복귀','22:00 출발 · 22:45 전후 도착','퇴장 혼잡 �
 
 const travelLegs = {
   '17': [
-    ["heathrow", "greenpark", "transit", "Piccadilly line 약 50–60분", "히스로 T4에서 Underground / Piccadilly line 표지 → 런던 시내 방면 → Green Park 하차", "운행 차질 시 Elizabeth line → Paddington → 36번 버스(New Cross Gate 방면) → Vauxhall Bus Station. 출발 전 TfL에서 정류장과 우회 여부 확인.","같은 카드 또는 기기로 승차·하차 태그"],
+    ["heathrow", "greenpark", "transit", "Piccadilly line 약 50–60분", "히스로 T4에서 Underground / Piccadilly line 표지 → 런던 시내 방면 → Green Park 하차", "운행 차질 시 Elizabeth line(철도) → Paddington → 36번 버스(New Cross Gate 방면) → Vauxhall Bus Station. 출발 전 TfL에서 정류장과 우회 여부 확인.","같은 카드 또는 기기로 승차·하차 태그"],
     ["greenpark", "home", "transit", "Victoria line + 도보 약 15–25분", "개찰구 안에서 Victoria line 남행(Brixton 방면)으로 환승 → Victoria → Pimlico → Vauxhall → 숙소 도보 약 2분"]
   ],
   '18': [
@@ -80,12 +80,12 @@ const travelLegs = {
     ['bodleian','sheldonian','walking','도보 약 2–4분'],
     ['sheldonian','oxfordscience','walking','도보 약 1–3분','자유시간이 있을 때만 방문'],
     ['oxfordscience','hammersmithReturn','driving','지정 집결지까지 도보 + 투어 차량 약 1시간 30분–2시간 30분','가이드가 지정한 시간보다 15분 일찍 집결지 도착 목표. 지도는 옥스퍼드에서 런던까지의 개략 경로예요.'],
-    ['hammersmithReturn','olympia','walking','도보 약 25–30분','Hammersmith Broadway에서 Hammersmith Road를 따라 동쪽으로 이동해 Olympia 전시장 옆 역 표지를 찾아요.','철도 운행 차질 시 해머스미스 버스역에서 9번 → Hyde Park Corner에서 2번 Brixton행 → Vauxhall Bus Station. 약 60–90분 이상, £1.85–3.70 예상.','도보 무료'],
+    ['hammersmithReturn','olympia','walking','도보 약 25–30분','Hammersmith Broadway에서 Hammersmith Road를 따라 동쪽으로 이동해 Olympia 전시장 옆 역 표지를 찾아요.','철도 운행 차질 시 해머스미스 버스역에서 9번 버스 → Hyde Park Corner에서 2번 버스 Brixton행 → Vauxhall Bus Station. 약 60–90분 이상, £1.85–3.70 예상.','도보 무료'],
     ['olympia','clapham','transit','오버그라운드 약 10–12분 + 대기','Mildmay line · Clapham Junction행. 20:17을 놓치면 20:27 또는 20:43편 확인.',null,'복스홀까지 철도 연계 요금 · 당일 TfL 요금 확인'],
     ['clapham','home','transit','SWR 열차 약 5–10분 + 환승·대기 10–20분','Vauxhall에서 하차 후 숙소까지 도보 약 2분.',null,'같은 카드 또는 기기로 승차·하차 태그']
   ],
   '20': [
-    ["home", "notting", "transit", "지하철 운행 시 약 35–50분", "Vauxhall → Victoria line → Oxford Circus → Central line → Notting Hill Gate.", "Vauxhall Bus Station G에서 452번 Notting Hill Gate 방면 + 도보 약 45–65분 · 버스 £1.85", "지하철 £3.00 · 주말 비혼잡 요금"],
+    ["home", "notting", "transit", "지하철 운행 시 약 35–50분", "Vauxhall → Victoria line → Oxford Circus → Central line → Notting Hill Gate.", "Vauxhall Bus Station G에서 452번 버스 Notting Hill Gate 방면 + 도보 약 45–65분 · 버스 £1.85", "지하철 £3.00 · 주말 비혼잡 요금"],
     ["notting", "portobello", "walking", "도보 약 10–15분", "Portobello Road를 따라 이동"],
     ["portobello", "daunt", "walking", "도보 약 5–12분", "마켓에서 둘러본 위치에 따라 변동"],
     ["daunt", "notting", null, "주변 식당까지 도보 약 5–15분", "브런치 장소 확정 후 조정"],
@@ -93,7 +93,7 @@ const travelLegs = {
     ["covent", "neal", "walking", "도보 약 5–8분"],
     ["neal", "piccadilly", "walking", "도보 약 10–15분"],
     ["piccadilly", "waterstones", "walking", "도보 약 2–4분"],
-    ["waterstones", "southbank", "walking", "도보 약 25–35분", "Golden Jubilee Bridge를 건너 Southbank Centre로.", "Bakerloo line 운행 시 Piccadilly Circus → Waterloo + 도보 약 20–30분 · 지하철 £3.00", "도보 무료"],
+    ["waterstones", "southbank", "walking", "도보 약 25–35분", "Golden Jubilee Bridge를 건너 Southbank Centre로.", "지하철 Bakerloo line 운행 시 Piccadilly Circus → Waterloo + 도보 약 20–30분 · 지하철 £3.00", "도보 무료"],
     ["southbank", "river", "walking", "도보 약 35–45분", "템스강 남쪽 산책로 이용 · 혼잡 시 여유 확보"],
     ["river", "home", "transit", "지하철 + 철도 약 30–45분", "London Bridge → Waterloo(Jubilee line) → Vauxhall(South Western Railway) · 지연 시 버스 확인", null, "Jubilee + South Western Railway 전체 £4.80 · 주말 비혼잡 요금"]
   ],
@@ -105,7 +105,7 @@ const travelLegs = {
     ["leicester", "regent", "walking", "도보 약 8–12분", "17:05부터 이동 시간 포함 · 피카딜리 서커스 경유"],
     ["regent", "carnaby", "walking", "도보 약 5–10분"],
     ["carnaby", "oxfordst", "walking", "도보 약 7–12분", "Oxford Circus 쪽 옥스퍼드 스트리트 기준"],
-    ["oxfordst", "marble", "walking", "도보 약 20–25분", "본드 스트리트를 지나 마블 아치까지 직진", "Central line 서행 2정거장 · 도보 포함 약 10–15분 · £3.10 예상", "도보 무료"],
+    ["oxfordst", "marble", "walking", "도보 약 20–25분", "본드 스트리트를 지나 마블 아치까지 직진", "지하철 Central line 서행 2정거장 · 도보 포함 약 10–15분 · £3.10 예상", "도보 무료"],
     ["marble", "winter", "walking", "도보 약 8–15분", "Gold 또는 Red Gate까지 현장 표지 확인 · 19:00 전 입장을 위해 바로 이동"],
     ["winter", "home", "transit", "도보 + Victoria line 약 25–40분", "출구 위치에 따라 Green Park 또는 Victoria에서 Vauxhall 방향", null, "지하철 £3.00 · 일정상 비혼잡 시간대"]
   ],
@@ -249,6 +249,18 @@ const daxingTransfer = `
     </div>
   </article>`;
 
+function legTransportLabel(mode, label) {
+  if (mode === 'walking' || (mode == null && label.includes('도보'))) return '도보';
+  if (mode === 'driving') return label.startsWith('지정 집결지까지 도보') ? '도보 + 투어 버스' : '투어 버스';
+  if (mode === 'transit') {
+    if (label.includes('지하철 + 철도')) return '지하철 + 일반 열차';
+    if (label.includes('오버그라운드')) return '오버그라운드 열차';
+    if (/SWR|South Western Railway|Southern/.test(label)) return label.includes('도보') ? '일반 열차 + 도보' : '일반 열차';
+    if (label.includes('버스')) return '버스';
+    return label.includes('도보') ? '지하철 + 도보' : '지하철';
+  }
+  return '교통수단 미정';
+}
 function renderTravelLeg(day, index) {
   if (index === 0) return day.date === '17' ? daxingTransfer : '';
   const previous = day.stops[index - 1];
@@ -258,7 +270,7 @@ function renderTravelLeg(day, index) {
   const [, , mode, label, detail, alternative, fare] = leg;
   const place = stop => encodeURIComponent(mapPlaces[stop.key] || stop.name + ', London, UK');
   const link = mode ? `<a href="https://www.google.com/maps/dir/?api=1&origin=${place(previous)}&destination=${place(current)}&travelmode=${mode}" target="_blank" rel="noopener" aria-label="${previous.name}에서 ${current.name}까지 길찾기">길찾기 ↗</a>` : '';
-  return `<div class="travel-leg"><span class="travel-leg-arrow" aria-hidden="true">↓</span><div><strong>${label}</strong>${fare ? `<small><strong>요금</strong> · ${fare}</small>` : ''}${detail ? `<small>${detail}</small>` : ''}${alternative ? `<small>대안 · ${alternative}</small>` : ''}${renderTransitTip(day, previous.key, current.key)}</div>${link}</div>`;
+  return `<div class="travel-leg"><span class="travel-leg-arrow" aria-hidden="true">↓</span><div><small class="travel-leg-mode"><strong>교통수단</strong> · ${legTransportLabel(mode, label)}</small><strong>${label}</strong>${fare ? `<small><strong>요금</strong> · ${fare}</small>` : ''}${detail ? `<small>${detail}</small>` : ''}${alternative ? `<small>대안 · ${alternative}</small>` : ''}${renderTransitTip(day, previous.key, current.key)}</div>${link}</div>`;
 }
 const $=id=>document.getElementById(id);
 const stopNumber=(stops,n)=>{const main=stops.slice(0,n+1).filter(x=>!x.sub).length;return stops[n].sub?`${main}-${stops.slice(0,n+1).reverse().findIndex(x=>!x.sub)}`:String(main)};
