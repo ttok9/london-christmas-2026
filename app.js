@@ -5,7 +5,7 @@ const directPhotos={horizon22:'https://thumb.wikimedia.org/wikipedia/commons/thu
 async function loadStopPhotos(){const photos=[...document.querySelectorAll('.stop-thumb[data-photo-key]')];await Promise.all([...new Set(photos.map(el=>el.dataset.photoKey))].map(async key=>{let url=directPhotos[key]||photoCache.get(key);if(url===undefined&&photoPages[key]){try{const endpoint='https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',prop:'pageimages',pithumbsize:'320',titles:photoPages[key],redirects:'1',origin:'*'});const res=await fetch(endpoint);if(!res.ok)throw Error('photo fetch failed');const json=await res.json();url=Object.values(json.query?.pages||{})[0]?.thumbnail?.source||null}catch{url=null}photoCache.set(key,url)}if(!url)return;document.querySelectorAll('.stop-thumb[data-photo-key]').forEach(el=>{if(el.dataset.photoKey!==key)return;el.onerror=()=>{el.hidden=true};el.src=url;el.hidden=false})}));}
 const s=(key,name,time,desc,optional=false)=>({key,name,time,desc,optional});
 const days=[
-{date:'17',dow:'THU',short:'런던에 도착',title:'런던 도착 · 숙소 이동',summary:'09:25 인천 T1 출발 → 베이징 다싱 환승 → 17:55 런던 히스로 T4 도착 예정. 각 공항 현지 시각.',note:'12/17~20 지하철 파업이 보류돼 숙소가 권장한 피카딜리선을 우선 이용해요. 패딩턴 경유는 지하철 운행 차질 시 대안이에요. 예상 도착 시간에 30분 여유를 두고, Vauxhall 도착 30분 전 호스트에게 카톡하세요.',stops:[s('heathrow','히스로공항 T4','17:55 도착 예정','입국심사·수하물 수령 후 Underground / Piccadilly line 표지를 따라가요.'),s('greenpark','Green Park역 · 환승','탑승 후 약 50–60분','Piccadilly line에서 내려 개찰구 밖으로 나가지 말고 Victoria line 남행(Brixton 방면)으로 환승해요.'),s('home','Vauxhall · 숙소','공항 역에서 약 65–85분','Vauxhall에서 하차 후 Nando’s Vauxhall Arches 입구 앞 횡단보도를 건너 직진. 작은 CAFE OPEN 간판 앞에서 멈추고 다시 카톡하세요. 22시까지 현금 £5, 이후 £10.')]},
+{date:'17',dow:'THU',short:'런던에 도착',title:'런던 도착 · 숙소 이동',summary:'09:25 인천 T1 출발(E19~E36 카운터 · 123 탑승구) → 베이징 다싱 환승 → 17:55 런던 히스로 T4 도착 예정. 각 공항 현지 시각.',note:'인천 T1 3층 E19~E36 카운터에서 체크인(08:05 마감)하고, 123 탑승구는 탑승동이라 셔틀트레인으로 약 15분 걸려요. 12/17~20 지하철 파업이 보류돼 숙소가 권장한 피카딜리선을 우선 이용해요. 패딩턴 경유는 지하철 운행 차질 시 대안이에요. 예상 도착 시간에 30분 여유를 두고, Vauxhall 도착 30분 전 호스트에게 카톡하세요.',stops:[s('heathrow','히스로공항 T4','17:55 도착 예정','입국심사·수하물 수령 후 Underground / Piccadilly line 표지를 따라가요.'),s('greenpark','Green Park역 · 환승','탑승 후 약 50–60분','Piccadilly line에서 내려 개찰구 밖으로 나가지 말고 Victoria line 남행(Brixton 방면)으로 환승해요.'),s('home','Vauxhall · 숙소','공항 역에서 약 65–85분','Vauxhall에서 하차 후 Nando’s Vauxhall Arches 입구 앞 횡단보도를 건너 직진. 작은 CAFE OPEN 간판 앞에서 멈추고 다시 카톡하세요. 22시까지 현금 £5, 이후 £10.')]},
 {date:'18',dow:'FRI',short:'왕관 보석 & 랜드마크',title:'런던 주요 명소 · 해리포터 연극',summary:'빅벤·버킹엄궁·런던탑 왕관 보석·타워브리지, 저녁 7시 해리포터 연극 관람.',note:'김슬민 님과 동행 예정(변동 가능). 런던탑 관람 2시간 45분 확보 · 12:30 입장 목표. HRP 공식 달력 기준 12/18 09:00–16:30, 마지막 입장 15:00, 마지막 Yeoman Warder 투어 14:30. 타워브리지 이후 극장 이동 및 간단한 저녁 시간 확보. 왕관 보석 전시실 사진 촬영 금지. 18:30까지 Palace Theatre에 도착하세요. 공연 예매 확정 · Balcony C열 28번 · 난간 시야 제한 및 좁은 다리 공간 안내.',stops:[s('home','Vauxhall 출발','09:00–10:00','웨스트민스터로 이동'),s('bigben','빅벤 · 웨스트민스터','10:00–10:30','국회의사당과 빅벤 외관 사진'),s('park','세인트제임스 파크','10:30–11:00','공원을 지나 버킹엄궁 방향 산책'),s('palace','버킹엄궁','11:00–11:25','외관 구경 후 런던탑으로 이동'),s('tower','런던탑 · Crown Jewels 💎','12:30–15:15','12:30 입장 목표 · 성인 £38(기부금 제외) · 왕관 보석 포함 · 12/18 09:00–16:30, 마지막 입장 15:00 · 회차 잔여석 확인 필요'),s('borough','버러마켓','15:45–15:55','12/18 금요일 10:00–17:00 · 무료 · 식품 매대는 재고나 준비 상황에 따라 조기 마감 가능'),{...s('risotto','Turnips · Wild Mushroom Risotto','15:55–16:25','Three Crown Square · 43 Borough Market · 금요일 10:00–17:00, 월요일 휴무 · 가격과 맛보기 제공 여부 현장 확인 · 지도 핀은 매대 구역 근사 위치'),sub:true},s('bridge','타워브리지','16:25–17:00','다리 외관 · 템스강 풍경 촬영'),s('theatre','Palace Theatre · 해리포터 연극 🎭','18:30–21:55','19:00 공연 확정 · 18:30까지 도착 · Balcony C열 28번 · £30 · 난간 시야 제한 · 공식 예매: https://nimaxtheatres.com/shows/harry-potter-cursed-child/'),s('home','Vauxhall 숙소 복귀','22:00 이후','극장에서 Vauxhall로 이동 · 운행편 확인')]},
 {
   date:'19', dow:'SAT', short:'SnV 옥코스 · 예약 확정',
@@ -209,37 +209,65 @@ function transferFigure(key, caption, credit, source) {
   </figure>`;
 }
 
+const icnDeparture = `
+  <article class="travel-leg" aria-label="인천공항 1터미널 출국 수속">
+    <span class="travel-leg-arrow" aria-hidden="true">✈</span>
+    <div>
+      <strong>09:25 인천 T1 → 베이징 다싱 · CZ316</strong>
+      <small>체크인 카운터 <strong>E19~E36</strong> · 3층 출국장</small>
+      <small>탑승구 <strong>123</strong> · 탑승동이라 셔틀트레인(약 15분) 이동</small>
+      <small><strong>체크인 마감 08:05</strong>(출발 80분 전) · 보안검색대는 08:30까지 통과 목표</small>
+      <details class="transit-tip">
+        <summary>인천공항 수속 순서 · 카운터·탑승구 확인</summary>
+        <p><strong>① 3층 출국장 E 카운터 (E19~E36)</strong><br>
+          전에 안내된 H1~H18은 중국동방항공(MU) 카운터예요. 오늘 CZ316은 <strong>E19~E36</strong>이고, 3·4·5번 출입문 쪽이 가까워요. 카운터는 보통 출발 3시간 전쯤 열고, 공항 전광판에서 카운터와 탑승구를 한 번 더 확인하세요.</p>
+        <p><strong>② 위탁 수하물 1개 23kg · 기내 8kg(55×40×20)</strong><br>
+          짐표 끝이 LHR인지, CZ673 탑승권도 함께 받았는지 카운터에서 확인하세요. 통로석은 카운터에서 요청하세요.</p>
+        <p><strong>③ 보안검색·출국심사 → 123 탑승구</strong><br>
+          123번은 탑승동(Concourse)이라 출국심사 후 셔틀트레인으로 이동해요. 대기까지 합쳐 15~20분 잡으세요. 탑승구 마감은 보통 출발 20분 전(09:05)이고, 탑승구는 출발 직전에 바뀔 수 있어 안내 화면을 다시 확인하세요.</p>
+        <p><strong>출국 전에 준비</strong> · 더라운지 앱에서 오늘 이용권을 발급할 수 있는지 확인하고 QR을 미리 뽑아 캡처해 두세요(중국 공항 와이파이에서 한국 앱이 느리거나 막힐 수 있어요). 여권과 CZ673 탑승권은 손에 들고 다니세요.</p>
+      </details>
+    </div>
+  </article>`;
+
 const daxingTransfer = `
   <article class="travel-leg" aria-label="베이징 다싱공항 국제선 환승">
     <span class="travel-leg-arrow" aria-hidden="true">✈</span>
     <div>
       <strong>10:40–14:35 · 베이징 다싱 PKX</strong>
       <small>중국 현지 시각 · 환승 3시간 55분</small>
-      <small>CZ316 도착 → 2층 국제선 환승 → 3층 출발장 → 4층 남방항공 라운지</small>
+      <small>CZ316 도착 → 2층 국제선 환승 → 3층 출국장 E구역 → 4층 남방항공 라운지</small>
+      <small>라운지 11:45–13:15 · 최대 2시간 · 점심 뷔페 11:00–14:30</small>
       <small><strong>13:15 탑승구로 출발 권장</strong> · CZ673 런던행 14:35 출발</small>
       <details class="transit-tip">
         <summary>환승 표지판 · 라운지 사진 · 길 찾기</summary>
         <p><strong>인천 T1 · 09:25 출발 (한국 시각)</strong><br>
-          중국남방항공 체크인 때 짐표 끝에 LHR이 찍혔는지, CZ673 탑승권도 받았는지 확인. 더라운지 앱에서 당일 이용권 발급(24시간 유효).</p>
+          인천 수속은 위 안내를 따라가세요. 여기서는 환승 보안검색 이후 길찾기부터예요.</p>
         <p><strong>① 2층 · International Transfer / 国际转国际</strong><br>
           내리면 국제선 환승 표지판을 따라가세요. LHR 연결 수하물은 항공사가 옮겨 줘요. 짐표가 PKX까지만 찍혔거나 탑승권이 없으면 환승 직원에게 먼저 문의하세요.</p>
         ${transferFigure('sign', 'Int’l, HK/Macao/Taiwan Transfer 표지 · 현장 화살표를 따라가세요', 'Yandex Travel', 'https://travel.yandex.ru/journal/chem-zanyatsya-vo-vremya-peresadki-v-pekine/')}
         <p><strong>② 3층 · International Departures / 国际出发</strong><br>
           2층 환승카운터에서 여권과 런던행 탑승권을 제시하고 현장 안내에 따라 서류 확인과 보안검색을 거쳐 전용 에스컬레이터로 올라가세요. 전광판에서 CZ673의 탑승구와 탑승 시각을 확인하세요.</p>
-        <p><strong>③ 4층 · China Southern Airlines International Lounge</strong><br>
-          3층 국제선 출발장에서 서쪽 南航国际明珠休息室 / China Southern VIP Lounge 표지를 따라 4층으로 이동하세요. 위치는 4층 국제선 출국 검사장 출구를 기준으로 오른쪽 약 50m예요. 여권·CZ673 탑승권·더라운지 앱 QR을 준비하세요.</p>
+        <p><strong>③ 3층 E구역 나오자마자 오른쪽 → 4층 · 1순위 China Southern International Lounge</strong><br>
+          환승 보안검색을 마치고 3층 국제선 출국장(E구역)으로 나오면 <strong>오른쪽(E80 게이트 방향)으로 약 50m</strong> → 4층으로 올라가는 에스컬레이터·엘리베이터를 타세요. 南航国际明珠休息室 / China Southern International Lounge 표지를 따라가면 돼요.</p>
+        <p><strong>운영 05:00–마지막 편 · 최대 2시간</strong> · 점심 뷔페 11:00–14:30(저녁은 16:30부터) · 안마의자·수면실·샤워실·라커 · 자리가 차면 다른 VIP룸으로 안내될 수 있어요.<br>
+          입장은 여권 + CZ673 탑승권 + 더라운지 이용권(QR)이에요.</p>
         ${transferFigure('desk', '접수대 · 中国南方航空 / CHINA SOUTHERN 로고 확인', 'DragonPass', 'https://www.dragonpass.com/explore/lounge/A33391/N03563')}
         ${transferFigure('lounge', '라운지 내부 · VIP LOUNGE 안내 화면', 'DragonPass', 'https://tw.dragonpass.com.cn/airport/PKX/l437400/')}
         <p lang="zh">请问，南航国际贵宾休息室怎么走？</p>
         <p>중국남방항공 국제선 라운지는 어디로 가나요?</p>
-        <p><strong>④ 11:45–13:15 휴식 예상</strong><br>
+        <p><strong>④ 안 되면 3층 E구역 대안 2곳</strong><br>
+          <strong>CHUM 인터내셔널 라운지(더 라운지)</strong> · 3층 E80 게이트 근처 · 06:30–22:30 · 최대 2시간 · 샤워·안마의자<br>
+          <strong>이스트 퍼시픽 패신저 라운지(둥하이)</strong> · 3층 E80~E98 쪽 · 'Pay Lounge' / 'Timed Lounge' 표지 · 24시간 · 최대 3시간 · 샤워·캡슐호텔(유료)<br>
+          남방항공 라운지가 만석이거나 입장이 막히면 안내 직원에게 CHUM이나 Pay Lounge 방향을 물어보세요.</p>
+        <p><strong>⑤ 11:45–13:15 휴식 예상</strong><br>
           식사·샤워 가능. 13:15에 CZ673 탑승구를 다시 확인하고 출발장 안에서 바로 이동하세요. 탑승권과 전광판 안내가 우선이에요. 게이트가 멀면 더 일찍 출발하고, 환승이 늦어지면 라운지를 건너뛰세요.</p>
         <p><a href="https://csair.com/tw/zh/tourguide/airport_service/transfers/beijing/transferProcess_dx/resource/bd48301e91d4cfb3d7f1a2001dd951e3.png" target="_blank" rel="noopener">남방항공 환승 그림 ↗</a> ·
           <a href="https://www.dragonpass.com/explore/lounge/A33391/N03563" target="_blank" rel="noopener">라운지 위치·시설 ↗</a></p>
       </details>
       <details class="transit-tip">
         <summary>더라운지 QR이 안 열릴 때 · 무료 Wi-Fi</summary>
-        <p><strong>인천에서 미리</strong> · 당일 앱 로그인과 QR 표시를 확인하세요. 화면 캡처만으로 입장할 수 있는지는 미확인입니다. 여권과 CZ673 탑승권도 함께 제시하세요.</p>
+        <p><strong>출국 전 더라운지 앱에서</strong> · 오늘 이용권을 발급할 수 있는지 확인하고 QR을 미리 발급해 캡처해 두세요. 중국 현지 와이파이에서 한국 앱이 느리거나 막힐 수 있어요. 화면 캡처만으로 입장할 수 있는지는 현장 확인이 필요하니, 앱 로그인 상태도 함께 준비하세요. 여권과 CZ673 탑승권을 같이 제시해야 해요.</p>
         <p><strong>BDIA-FREE-WIFI</strong> · 공항 안내판의 이름과 대조하고 연결하세요. 인증 화면에서 여권 정보면 촬영 또는 휴대폰 인증을 선택하세요. 연결이 안 되면 공항 Wi-Fi 인증 기기를 찾아보세요.</p>
         <p lang="zh">请问，机场免费Wi-Fi认证机在哪里？</p>
         <p>공항 무료 와이파이 인증 기기는 어디에 있나요?</p>
@@ -262,7 +290,7 @@ function legTransportLabel(mode, label) {
   return '교통수단 미정';
 }
 function renderTravelLeg(day, index) {
-  if (index === 0) return day.date === '17' ? daxingTransfer : '';
+  if (index === 0) return day.date === '17' ? icnDeparture + daxingTransfer : '';
   const previous = day.stops[index - 1];
   const current = day.stops[index];
   const leg = travelLegs[day.date]?.find(([from, to]) => from === previous.key && to === current.key);
@@ -407,10 +435,10 @@ photoViewer.addEventListener('close',()=>{photoRequestId++});
 $('timeline').addEventListener('click',e=>{const b=e.target.closest('[data-focus]');if(b)focusStop(+b.dataset.focus)});
 function tick(t){if(!playing)return;if(last)update(Math.min(days[dayIndex].stops.length-1,position+(t-last)/3000*Number($('speed').value)));last=t;if(position>=days[dayIndex].stops.length-1){stop();$('progressText').textContent='오늘의 여행 끝 · 다시 재생할 수 있어요';return}raf=requestAnimationFrame(tick)}
 $('play').onclick=()=>{if(playing){stop();return}if(position>=days[dayIndex].stops.length-1)update(0);playing=true;last=0;map?.closePopup();fit();$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','재생 일시정지');raf=requestAnimationFrame(tick)};$('seek').oninput=()=>{stop();update(Number($('seek').value)/100*(days[dayIndex].stops.length-1))};$('fit').onclick=fit;document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-const checks=['12/18 런던탑 입장권 · 왕관 보석 포함','12/18 해리포터 연극 · 19:00 예매 완료 · Balcony C28','12/19 SnV 옥코스 예약 확정 · 해머스미스 07:30 · 스톤헨지 09:30 보유 메모 완료','12/21 대영박물관 빨간바지투어 · 10:30–13:00 예약 완료','12/21 윈터 원더랜드 · 구매 완료 · 18:00–19:00 입장','영국 ETA 승인 여부 확인','12/17·19 파업 보류 확인 · 당일 실제 운행 확인','ISIC · 12월 신청 자격 및 승인 확인','12/22 자연사박물관 · 11:15 무료 예매 완료 · 성인 1명','12/22 내셔널 갤러리 · 14:00 무료 예매 완료 · 주문번호 10902669','12/21 Horizon 22 · 14:35 당일권 확인 · 대안 The Garden at 120','12/19 옥스퍼드 과학사 박물관 · 자유시간 선택 · 무료·예약 불필요','12/19 £3 · 3.5mm 이어폰 · 우비 · 스톤헨지 QR 준비','12/19 더트리퍼 기존 투어 전액 환불 입금 확인','12/17 인천 · LHR 짐표와 CZ673 탑승권 확인 · 다싱 더라운지 QR 당일 발급','12/22 내셔널 갤러리 빨간바지투어 · 14:30 예약 완료','12/22 라이온 킹 19:30 · 예매 완료 · Grand Circle E19',
+const checks=['12/18 런던탑 입장권 · 왕관 보석 포함','12/18 해리포터 연극 · 19:00 예매 완료 · Balcony C28','12/19 SnV 옥코스 예약 확정 · 해머스미스 07:30 · 스톤헨지 09:30 보유 메모 완료','12/21 대영박물관 빨간바지투어 · 10:30–13:00 예약 완료','12/21 윈터 원더랜드 · 구매 완료 · 18:00–19:00 입장','영국 ETA 승인 여부 확인','12/17·19 파업 보류 확인 · 당일 실제 운행 확인','ISIC · 12월 신청 자격 및 승인 확인','12/22 자연사박물관 · 11:15 무료 예매 완료 · 성인 1명','12/22 내셔널 갤러리 · 14:00 무료 예매 완료 · 주문번호 10902669','12/21 Horizon 22 · 14:35 당일권 확인 · 대안 The Garden at 120','12/19 옥스퍼드 과학사 박물관 · 자유시간 선택 · 무료·예약 불필요','12/19 £3 · 3.5mm 이어폰 · 우비 · 스톤헨지 QR 준비','12/19 더트리퍼 기존 투어 전액 환불 입금 확인','12/17 인천 T1 E19~E36 카운터 · 123 탑승구(셔틀 15분) · 08:05 마감','12/22 내셔널 갤러리 빨간바지투어 · 14:30 예약 완료','12/22 라이온 킹 19:30 · 예매 완료 · Grand Circle E19',
 '12/17 수건과 체크인 현금 £5 준비 · 22시 이후 £10',
 '12/17 복솔역 도착 30분 전 카톡 · CAFE OPEN 앞에서 다시 연락',
 '12/21·22 수신기 대여료 매일 £2와 3.5mm 유선 이어폰 준비',
-'12/22 라이온 킹 모바일 티켓 저장'];const confirmedChecks=[2,3,4,8,9,11,15,16];let saved=[];try{const v=JSON.parse(localStorage.getItem('london2026checks')||'[]');if(Array.isArray(v))saved=v}catch{}$('checks').innerHTML=checks.map((txt,i)=>`<label><input type="checkbox" data-check="${i}" ${saved.includes(i)||confirmedChecks.includes(i)?'checked':''} ${confirmedChecks.includes(i)?'disabled':''}>${txt}</label>`).join('');function count(){$('count').textContent=document.querySelectorAll('#checks input:checked').length+'/'+checks.length}count();$('checks').onchange=()=>{saved=[...document.querySelectorAll('#checks input:checked')].map(x=>+x.dataset.check);try{localStorage.setItem('london2026checks',JSON.stringify(saved))}catch{}count()};$('checkToggle').onclick=()=>$('checklist').showModal();document.querySelector('.close').onclick=()=>$('checklist').close();$('checklist').addEventListener('click',e=>{if(e.target===$('checklist')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});selectDay(1);
+'12/22 라이온 킹 모바일 티켓 저장','12/17 다싱 4층 남방항공 라운지(최대 2시간·점심 11:00–14:30) · 13:15 탑승구로 출발','12/17 더라운지 QR 출국 전 미리 발급·캡처 · LHR 짐표와 CZ673 탑승권 확인'];const confirmedChecks=[2,3,4,8,9,11,15,16];let saved=[];try{const v=JSON.parse(localStorage.getItem('london2026checks')||'[]');if(Array.isArray(v))saved=v}catch{}$('checks').innerHTML=checks.map((txt,i)=>`<label><input type="checkbox" data-check="${i}" ${saved.includes(i)||confirmedChecks.includes(i)?'checked':''} ${confirmedChecks.includes(i)?'disabled':''}>${txt}</label>`).join('');function count(){$('count').textContent=document.querySelectorAll('#checks input:checked').length+'/'+checks.length}count();$('checks').onchange=()=>{saved=[...document.querySelectorAll('#checks input:checked')].map(x=>+x.dataset.check);try{localStorage.setItem('london2026checks',JSON.stringify(saved))}catch{}count()};$('checkToggle').onclick=()=>$('checklist').showModal();document.querySelector('.close').onclick=()=>$('checklist').close();$('checklist').addEventListener('click',e=>{if(e.target===$('checklist')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});selectDay(1);
 
 if(map){const resizeMap=()=>{map.invalidateSize({pan:false});if(!playing)fit()};new ResizeObserver(()=>requestAnimationFrame(resizeMap)).observe(document.querySelector(".maparea"));window.addEventListener("pageshow",resizeMap);}
