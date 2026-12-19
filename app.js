@@ -342,7 +342,7 @@ const stopSources = {
   blackwell: [["사진 Soham Banerjee · CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Blackwell_bookstore.jpg"]],
   martyrs: [["사진 Nikos D. Karabelas · CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Martyrs_Memorial_Oxford.jpg"]],
   clapham: [['실시간 출발 전광판','https://www.nationalrail.co.uk/live-trains/departures/clapham-junction/']],
-  victoria: [['쉑쉑버거 빅토리아 노바 위치 · Google Maps','https://maps.google.com/?cid=17114713154935746872&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA'],['예약한 크리스투어 상품 보기','https://experiences.myrealtrip.com/products/3886533']],
+  victoria: [['쉑쉑버거 빅토리아 노바 위치 · Google Maps','https://maps.google.com/?cid=17114713154935746872&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA']],
   christchurch: [['크라이스트처치 방문 안내','https://www.chch.ox.ac.uk/visit']],
   stone: [['스톤헨지 입장 안내','https://www.english-heritage.org.uk/visit/places/stonehenge/']],
   chipotle: [['지점 운영시간', 'https://locations.chipotle.co.uk/london/114-116-charing-cross-road']],
