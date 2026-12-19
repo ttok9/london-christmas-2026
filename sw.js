@@ -12,7 +12,7 @@ const assets = [
   'offline.js?v=2',
   'vendor/leaflet.js', 'vendor/leaflet.css',
   'transit/nandos.jpg', 'transit/cafe-open.jpg', 'transit/british.jpg', 'transit/gallery.jpg',
-  'transit/snv.webp', 'transit/vauxhall.webp', 'transit/south-kensington.webp', 'transit/clapham-junction.webp'
+  'transit/vauxhall.webp', 'transit/south-kensington.webp', 'transit/clapham-junction.webp'
 ].map(path => new URL(path, scope).href);
 const assetsByURL = new Set(assets);
 
