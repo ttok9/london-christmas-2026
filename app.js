@@ -52,10 +52,9 @@ s('oxfordst','옥스퍼드 스트리트','17:35–17:50','옥스퍼드 서커스
 s('marble','마블 아치','17:50–18:15','이동 포함 예상 시간 · 하이드 파크 쪽으로 건너 행사장 입구 표지 따라가기'),
 s('winter','Hyde Park Winter Wonderland','18:30 입장 목표–22:00','구매 완료 · 입장 가능 18:00–19:00 · 대관람차 Giant Wheel 20:00–21:00 · Munich Looping과 Aeronaut Starflyer는 패스트트랙으로 시간 자유 · 총 £39.20'),
 s('home','숙소 복귀','22:00 이후','휴식')]},
-{date:'22',dow:'TUE',short:'V&A · 자연사 · 미술 · 라이온 킹',title:'박물관과 명화 · 저녁 라이온 킹',summary:'오전 사우스켄싱턴, 오후 내셔널 갤러리, 저녁 라이시엄 극장.',note:'자연사박물관 11:15–12:05 · Burger & Lobster 점심 12:30–13:55 · 내셔널 갤러리 무료입장 14:00 예매 완료(주문번호 10902669) · 빨간바지투어 14:30 · 라이온 킹 19:30 예약 완료. 수신기 대여료 £2와 3.5mm 유선 이어폰을 챙겨요. 공연 후 숙소에서 귀국 짐 정리.',stops:[
-s('home','Vauxhall 출발','09:00–10:00','사우스켄싱턴 이동'),{...s('va','빅토리아 앤 앨버트 박물관 · V&A','10:00–10:55','상설전 £0 · 일반 입장 예약 불필요 · 화요일 10:00–17:45(17:15부터 전시실 정리) · 12/24–26 휴관 · 캐스트 코트 중심 관람 · 카페 스톱 없이 바로 옆 자연사박물관으로 이동'),sub:true},s('nhm','자연사박물관','11:15–12:05','11:15 성인 £0 입장권 예약 완료 · 힌츠 홀의 대왕고래와 공룡 중심 관람 · 12:05쯤 출발하면 12:30 전후 버거앤랍스터 도착 · 특별전 별도 · 10:00–17:50, 마지막 입장 17:30 · 12/24–26 휴관'),
-
-s('burgerlobster','Burger & Lobster · Leicester Square','12:30–13:55','10 Wardour St, W1D 6QF · 화요일 12:00–22:30 · 자연사박물관에서 Piccadilly선 직행(South Kensington→Piccadilly Circus) 포함 약 22분(£3.00) · 버거·랍스터 롤 각 £25, 통랍스터 £40, 2인 세트 £85(서비스차지 13.5% 별도) · 내셔널 갤러리 Sainsbury Wing 입구까지 도보 약 5분(0.4km). 12:30 도착 기준 약 1시간 25분 여유롭게 식사.'),
+{date:'22',dow:'TUE',short:'점심 · 내셔널 갤러리 · 라이온 킹',title:'Burger & Lobster 점심 · 내셔널 갤러리 · 라이온 킹',summary:'12:30 Burger & Lobster 점심 · 14:00 내셔널 갤러리 무료입장 · 14:30 빨간바지투어 · 포트넘앤메이슨 · 치폴레 · 19:30 라이온 킹',note:'오늘은 점심 이후 일정만 · Burger & Lobster 점심 12:30–13:55 · 내셔널 갤러리 무료입장 14:00 예매 완료(주문번호 10902669) · 빨간바지투어 14:30 · 라이온 킹 19:30 예약 완료. 수신기 대여료 £2와 3.5mm 유선 이어폰을 챙겨요. 공연 후 숙소에서 귀국 짐 정리.',stops:[
+s('home','Vauxhall 출발','12:00–12:05','Vauxhall역 → Green Park 환승 → Piccadilly line → Piccadilly Circus → 도보 약 8분 · 약 25–28분(£3.00) · 12:30 버거앤랍스터 도착'),
+s('burgerlobster','Burger & Lobster · Leicester Square','12:30–13:55','10 Wardour St, W1D 6QF · 화요일 12:00–22:30 · Vauxhall에서 지하철+도보 약 25–28분(£3.00) · 버거·랍스터 롤 각 £25, 통랍스터 £40, 2인 세트 £85(서비스차지 13.5% 별도) · 내셔널 갤러리 Sainsbury Wing 입구까지 도보 약 5분(0.4km). 12:30 도착 기준 약 1시간 25분 여유롭게 식사.'),
 s('gallery','내셔널 갤러리 · 무료입장 · 빨간바지투어','14:00 입장 · 14:30–17:00','내셔널 갤러리 무료입장 예매 완료 · 14:00 입장 · 주문번호 10902669 · 성인 1명 £0.00 · 입장은 새로 연 Sainsbury Wing(General Admission 입장 표지판) · 정시 도착 · 큰 가방·큰 우산은 전시실 반입 불가(클로크룸 이용) · 빨간바지투어 14:30 시작 · 14:15까지 본관을 마주 보고 중앙 기둥 8개 왼쪽 철문 앞 입장 줄에서 합류. 약 2시간 30분 · 예술팩 예약 완료 · 상설전 무료.'),
 s('fortnum','포트넘앤메이슨 본점 · 홍차 기념품','17:15–17:50','181 Piccadilly, W1A 1ER · 내셔널 갤러리에서 도보 약 11분(0.8km) · 크리스마스 연장 영업 12/14–23 09:00–22:00 · 홍차 기념품 쇼핑'),
 s('chipotle','치폴레 · Charing Cross Road','18:05–18:40','포트넘앤메이슨에서 도보 약 15분(1.1km) · 114–116 Charing Cross Road에서 저녁 식사 후 18:40쯤 극장으로 이동해요. 사진은 주변 거리예요.'),
@@ -113,9 +112,7 @@ const travelLegs = {
     ["winter", "home", "transit", "도보 + Victoria line 약 25–40분", "출구 위치에 따라 Green Park 또는 Victoria에서 Vauxhall 방향", null, "지하철 £3.00 · 일정상 비혼잡 시간대"]
   ],
   '22': [
-    ["home", "va", "transit", "지하철 + 도보 약 30–45분", "Victoria에서 District 또는 Circle line 환승 → South Kensington", null, "지하철 £3.00 비혼잡 / £3.10 혼잡"],
-    ["va", "nhm", "walking", "도보 약 2–5분", "Exhibition Road를 따라 바로 옆 자연사박물관으로 이동 · Cromwell Road 쪽 출입구와 보안 대기 확인"],
-    ["nhm", "burgerlobster", "transit", "Piccadilly line + 도보 약 22분", "12:05 출발 기준 · South Kensington 12:13 Piccadilly line(Cockfosters 방면) → Piccadilly Circus 12:21(4정거장) → Exit 4 Shaftesbury Avenue → Coventry St → Wardour St → Lisle St 도보 약 10분 · 12:28 도착 예정", "12:30 전후 도착 목표", "지하철 £3.00 · 일정상 비혼잡 시간대"],
+    ["home", "burgerlobster", "transit", "지하철 + 도보 약 25–28분", "12:00~12:05 숙소 출발 → Vauxhall역 Victoria line(Green Park 방면) → Green Park에서 Piccadilly line(Piccadilly Circus 방면) → Piccadilly Circus → Exit 4 Shaftesbury Ave → Coventry St → Wardour St → Lisle St 도보 약 8분 · 12:30 도착", null, "지하철 £3.00"],
     ["burgerlobster", "gallery", "walking", "도보 약 5분 (0.4km)", "13:55 출발 → Lisle St → Wardour St → Whitcomb St → Pall Mall E → 내셔널 갤러리 Sainsbury Wing 입구(General Admission 표지판) · 14:00 정시 입장"],
 
     ["gallery", "fortnum", "walking", "도보 약 11분 (0.8km)", "트래펄가 광장에서 피카딜리 방향으로 도보 이동"],
@@ -173,8 +170,7 @@ const transitTips = {
   '21/garden120/leicester': ['Monument에서 District 또는 Circle line westbound → Embankment. Strand / Charing Cross 방면으로 나와 레스터 스퀘어까지 걸어요.'],
   '21/oxfordst/marble': ['사람이 많으면 Oxford Circus에서 Central line westbound를 타고 Bond Street를 지나 두 번째 역 Marble Arch에서 내려요. Hyde Park 방면 출구로 나가세요.'],
   '21/winter/home': ['행사장 출구에 따라 Green Park 또는 Victoria로 걸어요. Victoria line southbound (Brixton 방향)에서 Vauxhall에 내려요.', 'vauxhall'],
-  '22/home/va': ['Vauxhall에서 Victoria line northbound → Victoria에서 District 또는 Circle line westbound → South Kensington. 박물관은 지하통로의 Museums / Victoria and Albert Museum 표지를 따라가요.', 'southken'],
-  '22/nhm/burgerlobster': ['12:05쯤 출발해 South Kensington에서 Piccadilly line eastbound(Cockfosters 방면) → Piccadilly Circus(4정거장, 약 8분). Exit 4 Shaftesbury Avenue로 나와 Coventry St → Wardour St → Lisle St로 걸어가요.', 'southken'],
+  '22/home/burgerlobster': ['12:00~12:05 숙소(17 Harleyford Rd)에서 나와 Vauxhall Underground(지하철 입구 · 지상 기차 아님)에서 Victoria line northbound(Green Park 방면) → Green Park에서 Piccadilly line eastbound(Piccadilly Circus 방면) → Piccadilly Circus. Exit 4 Shaftesbury Avenue로 나와 Coventry St → Wardour St → Lisle St로 걸어가요. 도보 약 8분 포함 25–28분, 12:30 도착 기준이에요.', 'vauxhall'],
   '22/burgerlobster/gallery': ['Lisle St에서 Wardour St → Whitcomb St → Pall Mall E를 지나 내셔널 갤러리 Sainsbury Wing 입구로 걸어가요. 큰 가방과 큰 우산은 전시실 반입이 안 되니 들어가며 클로크룸에 맡기세요.'],
   '22/lyceum/home': ['극장에서 Strand를 거쳐 Temple역까지 약 10분 걸어요. District 또는 Circle line westbound로 Victoria 하차 → Victoria line southbound(Brixton 방향)로 환승 → Vauxhall에서 내려 Bus Station 표지를 따라가요.', 'vauxhall'],
   '23/home/clapham': ['숙소에서 Vauxhall역 National Rail 출입구까지 도보 약 3–4분이에요. Underground 대신 National Rail 출입구를 찾아요. South Western Railway 전광판에서 Clapham Junction 정차를 확인하세요.', 'clapham'],
